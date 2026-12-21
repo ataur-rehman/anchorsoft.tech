@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/contact-form";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SplitHeadline } from "@/components/split-headline";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,9 +12,9 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  ["We reply within one working day", "From a real engineer, not an autoresponder."],
-  ["30-minute call", "Your goals, risks and timeline. No slides."],
-  ["Written plan in 3 days", "Scope, approach, timeline and a fixed price or monthly rate."],
+  ["Reply in one working day", "From an engineer."],
+  ["30-minute call", "Goals, risks, timeline."],
+  ["Written plan in 3 days", "Scope and a fixed price."],
 ];
 
 export default function ContactPage() {
@@ -23,13 +24,13 @@ export default function ContactPage() {
         <SiteHeader />
         <div className="mx-auto mt-14 grid max-w-[1240px] grid-cols-1 items-start gap-12 md:mt-16 md:grid-cols-12 md:gap-6">
           <Reveal className="flex flex-col gap-7 md:col-span-5">
-            <span className="text-base text-muted">Contact</span>
-            <h1 className="m-0 text-[44px] leading-none font-medium tracking-[-0.035em] md:text-[64px]">
-              Tell us what you want to build.
-            </h1>
-            <p className="m-0 text-lg leading-[1.55] text-mist">
-              Book a call straight away, or send a few lines and we will come back with questions.
-            </p>
+            <span className="font-mono text-sm text-muted">contact</span>
+            <SplitHeadline
+              text="Tell us what you want to build."
+              accent="build"
+              delay={0.1}
+              className="text-[44px] leading-[0.98] font-medium tracking-[-0.04em] md:text-[68px]"
+            />
             <ol className="m-0 mt-2 flex list-none flex-col gap-5 p-0">
               {steps.map(([t, b], i) => (
                 <li key={t} className="flex gap-3.5">

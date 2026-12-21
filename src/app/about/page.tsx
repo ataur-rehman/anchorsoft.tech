@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
+import { ScrollText } from "@/components/scroll-text";
 import { SiteFooter } from "@/components/site-footer";
+import { SplitHeadline } from "@/components/split-headline";
 
 export const metadata: Metadata = {
   title: "About",
@@ -10,10 +12,10 @@ export const metadata: Metadata = {
 };
 
 const values = [
-  { title: "Show, then tell", body: "Every claim on this site links to something you can click, run or read.", color: "#ff5a36" },
-  { title: "Small and senior", body: "The people who design and build your product are the people on your calls. No hand-offs.", color: "#4f46e5" },
-  { title: "Boring where it matters", body: "Proven tools, typed code, tests and logs, so your product keeps working after launch.", color: "#0f8f84" },
-  { title: "Honest numbers", body: "We publish real test results, including the ones that were not perfect.", color: "#1f7a4d" },
+  { title: "Show, then tell", body: "Every claim links to something you can click.", color: "#ff5a36" },
+  { title: "Small and senior", body: "The people building it are on your calls.", color: "#4f46e5" },
+  { title: "Boring where it matters", body: "Typed code, tests and logs that outlast launch.", color: "#0f8f84" },
+  { title: "Honest numbers", body: "Real test results, even the imperfect ones.", color: "#1f7a4d" },
 ];
 
 const facts = [
@@ -27,35 +29,30 @@ export default function AboutPage() {
   return (
     <main>
       <PageHero
-        eyebrow="About AnchorSoft Systems"
-        title="A senior software team in Pakistan, building for clients in North America, the UK and the Gulf."
-        aside="We named ourselves for the job: keep your product steady while it grows. Fewer projects, more care in each one."
+        eyebrow="about"
+        title="Built in Pakistan. Shipped worldwide."
+        accent="Shipped"
+        aside="We named ourselves for the job: keep your product steady while it grows."
       />
 
       <section className="px-5 pt-20 pb-12 md:px-8 md:pt-24">
-        <Reveal className="mx-auto grid max-w-[1240px] grid-cols-1 gap-4 md:grid-cols-12 md:gap-6">
-          <span className="text-base text-graphite md:col-span-4">Our story</span>
-          <div className="flex flex-col gap-[18px] md:col-span-8">
-            <p className="m-0 text-2xl leading-[1.3] tracking-[-0.015em] md:text-[30px]">
-              Before we asked anyone to hire us, we built three complete products: an AI sales CRM, a document AI
-              workspace and a commerce and delivery platform.
-            </p>
-            <p className="m-0 max-w-[40em] text-lg leading-[1.6] text-body">
-              Each one runs a full business journey end to end, passes written acceptance tests, and is open for you to
-              try. That is the standard we bring to client work. [ADD ONE OR TWO LINES ON HOW ANCHORSOFT STARTED]
-            </p>
-          </div>
-        </Reveal>
+        <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-4 md:grid-cols-12 md:gap-6">
+          <span className="font-mono text-sm text-graphite md:col-span-3">our story</span>
+          <ScrollText
+            text="Before we asked anyone to hire us, we built three complete products: an AI sales CRM, a document AI workspace and a commerce platform. Each one is open for you to try."
+            className="text-[28px] leading-[1.2] font-medium tracking-[-0.025em] md:col-span-9 md:text-[44px]"
+          />
+        </div>
       </section>
 
       <section className="px-5 py-12 md:px-8">
         <div className="mx-auto max-w-[1240px]">
-          <h2 className="m-0 mb-3 text-[34px] leading-[1.05] font-medium tracking-[-0.03em] md:text-5xl">How we work</h2>
+          <SplitHeadline as="h2" text="How we work." className="mb-4 text-[34px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[56px]" />
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.05}>
-                <div className="flex h-full flex-col gap-2.5 rounded-3xl border border-line bg-white p-[26px]">
-                  <span className="size-9 rounded-[10px_0_10px_10px]" style={{ background: v.color }} aria-hidden="true" />
+                <div className="group flex h-full flex-col gap-2.5 rounded-3xl border border-line bg-white p-[26px] transition-colors duration-300 hover:border-ink">
+                  <span className="size-9 rounded-[10px_0_10px_10px] transition-transform duration-500 group-hover:rotate-[270deg]" style={{ background: v.color }} aria-hidden="true" />
                   <b className="text-xl font-semibold">{v.title}</b>
                   <p className="m-0 text-[15px] leading-[1.55] text-graphite">{v.body}</p>
                 </div>
@@ -68,8 +65,8 @@ export default function AboutPage() {
       <section className="px-5 py-12 md:px-8">
         <Reveal>
           <div className="mx-auto flex max-w-[1240px] flex-col gap-8 rounded-[28px] bg-night p-7 text-white md:p-12">
-            <h2 className="m-0 text-[32px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[40px]">
-              Where we are, and when we are online
+            <h2 className="m-0 text-[32px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[48px]">
+              When we are online.
             </h2>
             <dl className="m-0 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {facts.map(([k, v]) => (
