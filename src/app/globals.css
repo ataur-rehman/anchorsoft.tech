@@ -121,6 +121,37 @@ a:hover .go {
   transform: translate(2px, -2px);
 }
 
+/* Spotlight: a soft light that follows the pointer across dark cards. */
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.1), transparent 60%);
+}
+.spot:hover::after {
+  opacity: 1;
+}
+
+/* Marquee */
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* Lenis smooth scrolling */
 html.lenis,
 html.lenis body {
@@ -139,5 +170,8 @@ html.lenis body {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+  .marquee-track {
+    animation: none;
   }
 }
