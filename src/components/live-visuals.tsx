@@ -1,11 +1,12 @@
 "use client";
 
-import { AnimatePresence, LayoutGroup, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, LayoutGroup, motion, useInView } from "motion/react";
+import { useReducedMotion } from "@/lib/motion";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /** Advances a step counter while the element is on screen. */
-function useLoop(steps: number, ms: number) {
+export function useLoop(steps: number, ms: number) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "-10% 0px" });
   const reduce = useReducedMotion();
@@ -25,8 +26,9 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const relayCols = ["New", "Qualified", "Follow-up", "Booked"];
 
 /** A lead travels the pipeline: arrives, gets scored, gets a reply, books. */
-export function RelayLive({ dark = false }: { dark?: boolean }) {
-  const { ref, step } = useLoop(5, 1700);
+export function RelayLive({ dark = false, step: forced }: { dark?: boolean; step?: number }) {
+  const { ref, step: own } = useLoop(5, 1700);
+  const step = forced ?? own;
   const col = Math.min(step, 3);
   const score = step >= 1 ? 92 : null;
   return (
@@ -96,8 +98,9 @@ const fields = [
 ];
 
 /** A scan line reads the invoice; each field lights up and lands, cited. */
-export function LedgerLive() {
-  const { ref, step } = useLoop(6, 1100);
+export function LedgerLive({ step: forced }: { step?: number }) {
+  const { ref, step: own } = useLoop(6, 1100);
+  const step = forced ?? own;
   const found = Math.min(step, 4);
   return (
     <div ref={ref} className="grid h-full grid-cols-2 gap-2.5">
@@ -171,8 +174,9 @@ const stages = ["placed", "packed", "en route", "delivered"];
 const route = "M20 90 C 70 90, 70 30, 130 34 S 200 80, 250 40";
 
 /** One order rides the route from store to doorstep while its status moves. */
-export function MarketLive() {
-  const { ref, step } = useLoop(4, 1500);
+export function MarketLive({ step: forced }: { step?: number }) {
+  const { ref, step: own } = useLoop(4, 1500);
+  const step = forced ?? own;
   const reduce = useReducedMotion();
   return (
     <div ref={ref} className="flex h-full flex-col gap-2.5 rounded-xl bg-white p-3 text-ink">
@@ -215,8 +219,8 @@ export function MarketLive() {
   );
 }
 
-export function LiveVisual({ slug, dark }: { slug: string; dark?: boolean }) {
-  if (slug === "relay") return <RelayLive dark={dark} />;
-  if (slug === "ledgerlens") return <LedgerLive />;
-  return <MarketLive />;
+export function LiveVisual({ slug, dark, step }: { slug: string; dark?: boolean; step?: number }) {
+  if (slug === "relay") return <RelayLive dark={dark} step={step} />;
+  if (slug === "ledgerlens") return <LedgerLive step={step} />;
+  return <MarketLive step={step} />;
 }

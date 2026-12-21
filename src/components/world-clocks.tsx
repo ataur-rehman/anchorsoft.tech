@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/motion";
 import { useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 
@@ -55,10 +56,13 @@ function Dial({ h, m, dark }: { h: number; m: number; dark: boolean }) {
   const hr = ((h % 12) + m / 60) * 30;
   const mn = m * 6;
   return (
-    <svg viewBox="0 0 40 40" className="size-9" aria-hidden="true">
+    <svg viewBox="0 0 40 40" className="size-12" aria-hidden="true">
       <circle cx="20" cy="20" r="18" fill="none" stroke={dark ? "#3a3b40" : "#e3e3de"} strokeWidth="2" />
       <line x1="20" y1="20" x2="20" y2="10" stroke={dark ? "#fff" : "#111214"} strokeWidth="2.5" strokeLinecap="round" transform={`rotate(${hr} 20 20)`} />
       <line x1="20" y1="20" x2="20" y2="6" stroke="#ff5a36" strokeWidth="2" strokeLinecap="round" transform={`rotate(${mn} 20 20)`} />
+      <g className="clock-sweep" style={{ transformOrigin: "20px 20px", transformBox: "view-box" }}>
+        <line x1="20" y1="23" x2="20" y2="5" stroke={dark ? "#a6a8ae" : "#5b5d63"} strokeWidth="1" strokeLinecap="round" />
+      </g>
       <circle cx="20" cy="20" r="2" fill="#ff5a36" />
     </svg>
   );

@@ -1,14 +1,15 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/motion";
 import { Bot, FileSearch, LayoutDashboard, ShoppingBag } from "lucide-react";
 import { SiteLink } from "./site-link";
 
 const services = [
-  { title: "AI agents", proof: "Relay", Icon: Bot, tint: "#4f46e5" },
-  { title: "Document AI", proof: "LedgerLens", Icon: FileSearch, tint: "#0f8f84" },
-  { title: "CRMs and tools", proof: "Relay", Icon: LayoutDashboard, tint: "#4f46e5" },
-  { title: "Commerce and mobile", proof: "MarketFlow", Icon: ShoppingBag, tint: "#1f7a4d" },
+  { title: "AI that answers your leads", proof: "Relay", Icon: Bot, tint: "#4f46e5" },
+  { title: "AI that reads your documents", proof: "LedgerLens", Icon: FileSearch, tint: "#0f8f84" },
+  { title: "Dashboards for your team", proof: "Relay", Icon: LayoutDashboard, tint: "#4f46e5" },
+  { title: "Online stores and delivery apps", proof: "MarketFlow", Icon: ShoppingBag, tint: "#1f7a4d" },
 ];
 
 /** Four compact tiles. On hover the icon tile fills with its product colour. */
@@ -25,7 +26,7 @@ export function ServiceTiles() {
           transition={{ duration: 0.5, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
         >
           <SiteLink
-            href="/services"
+            href={`/work/${proof.toLowerCase()}`}
             className="spot group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-3xl bg-char p-5 text-white no-underline sm:aspect-square md:p-6 lg:aspect-[5/4]"
             style={{ "--tint": tint } as React.CSSProperties}
           >
@@ -34,7 +35,7 @@ export function ServiceTiles() {
             </span>
             <span className="relative flex flex-col gap-2">
               <span className="text-xl leading-tight font-semibold tracking-[-0.01em] md:text-2xl">{title}</span>
-              <span className="font-mono text-xs text-muted">proof: {proof}</span>
+              <span className="text-sm text-muted">Example: {proof} →</span>
             </span>
           </SiteLink>
         </motion.div>

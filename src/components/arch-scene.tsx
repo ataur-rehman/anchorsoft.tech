@@ -55,8 +55,13 @@ export function ArchScene() {
           ))}
         </motion.g>
 
-        {/* tile */}
+        {/* tile, floating gently */}
         <motion.g style={{ x: tileX, y: tileY }}>
+          <motion.g
+            animate={{ y: [0, -12, 0], rotate: [0, -2, 0] }}
+            transition={{ duration: 6, delay: 2, repeat: Infinity, ease: "easeInOut" }}
+            style={{ transformOrigin: "200px 200px" }}
+          >
           <motion.rect
             x="70"
             y="70"
@@ -64,7 +69,7 @@ export function ArchScene() {
             height="260"
             rx="74"
             fill="#f7f7f4"
-            initial={reduce ? false : { scale: 0.82, opacity: 0, rotate: -8 }}
+            initial={{ scale: 0.82, opacity: 0, rotate: -8 }}
             animate={{ scale: 1, opacity: 1, rotate: 0 }}
             transition={{ duration: 0.9, ease }}
             style={{ transformOrigin: "200px 200px" }}
@@ -75,10 +80,11 @@ export function ArchScene() {
             stroke="#0f1012"
             strokeWidth="30"
             strokeLinecap="round"
-            initial={reduce ? false : { pathLength: 0 }}
+            initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
             transition={{ duration: 1.1, delay: 0.45, ease: [0.65, 0, 0.35, 1] }}
           />
+        </motion.g>
         </motion.g>
 
         {/* the coral point */}
@@ -88,7 +94,7 @@ export function ArchScene() {
             cy="268"
             r="24"
             fill="#ff5a36"
-            initial={reduce ? false : { y: -260, opacity: 0 }}
+            initial={{ y: -260, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 1.35, type: "spring", stiffness: 180, damping: 11 }}
           />

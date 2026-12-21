@@ -15,7 +15,7 @@ export function ArchFlow({ parts }: { parts: { title: string; body: string }[] }
 
   useEffect(() => {
     const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
     const boxes = el.querySelectorAll<HTMLElement>("[data-box]");
     const arrows = el.querySelectorAll<HTMLElement>("[data-arrow]");
     const ctx = gsap.context(() => {

@@ -152,6 +152,16 @@ a:hover .go {
   }
 }
 
+/* Clock second hands sweep once a minute */
+.clock-sweep {
+  animation: sweep 60s linear infinite;
+}
+@keyframes sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Lenis smooth scrolling */
 html.lenis,
 html.lenis body {
@@ -165,13 +175,7 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
   .marquee-track {
-    animation: none;
+    animation-duration: 80s;
   }
 }
