@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { palettes } from "@/lib/palettes";
 import { ContactForm } from "@/components/contact-form";
+import { FrameHero } from "@/components/frame-hero";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { SplitHeadline } from "@/components/split-headline";
 import { overlapNote } from "@/lib/site";
 
@@ -12,63 +13,58 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  ["Reply in one working day", "From an engineer."],
-  ["30-minute call", "Goals, risks, timeline."],
-  ["Written plan in 3 days", "Scope and a fixed price."],
+  { t: "Reply in one working day", b: "From an engineer, not a sales team.", bg: "#c9c6f6", fg: "#2b2596" },
+  { t: "A 30-minute call", b: "Your goals, the risks and a rough timeline.", bg: "#bfeedd", fg: "#064e3b" },
+  { t: "A written plan in 3 days", b: "Scope, milestones and a fixed price.", bg: "#f6c7ae", fg: "#7a2410" },
 ];
 
 export default function ContactPage() {
   return (
     <main>
-      <div className="bg-night px-5 pt-5 pb-20 text-white md:px-8 md:pb-24">
-        <SiteHeader />
-        <div className="mx-auto mt-14 grid max-w-[1240px] grid-cols-1 items-start gap-12 md:mt-16 md:grid-cols-12 md:gap-6">
-          <Reveal className="flex flex-col gap-7 md:col-span-5">
-            <span className="font-mono text-sm text-muted">contact</span>
-            <SplitHeadline
-              text="Tell us what you want to build."
-              accent="build"
-              delay={0.1}
-              className="text-[44px] leading-[0.98] font-medium tracking-[-0.04em] md:text-[68px]"
-            />
-            <ol className="m-0 mt-2 flex list-none flex-col gap-5 p-0">
-              {steps.map(([t, b], i) => (
-                <li key={t} className="flex gap-3.5">
-                  <span className="grid size-8 flex-none place-items-center rounded-[10px] bg-coral font-mono text-sm font-medium text-ink">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <b className="text-[17px] font-semibold">{t}</b>
-                    <br />
-                    <span className="text-[15px] text-muted">{b}</span>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <span className="border-t border-edge pt-5 font-mono text-sm text-mist">Pakistan · UTC+5 · {overlapNote}</span>
-          </Reveal>
+      <FrameHero
+        crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
+        word="Get in touch"
+        palette={palettes.contact}
+        tint="#ffe0cf"
+        seed={6}
+        actions={[
+          { label: "Write to us", href: "#form", down: true, bg: "#232427", fg: "#ffffff" },
+          { label: "Next steps", href: "#next", down: true, bg: "#ecebe1", fg: "#111214" },
+        ]}
+      />
 
-          <Reveal delay={0.08} className="md:col-span-6 md:col-start-7">
-            <div
-              className="cut flex flex-col gap-5 bg-paper p-6 text-ink md:p-8"
-              style={{ "--s": "#0f1012" } as React.CSSProperties}
-            >
-              <div className="tab !w-[190px] !pr-2.5 !pb-2.5 md:!w-[230px]">
-                <a
-                  href="#form"
-                  className="grid h-[52px] flex-1 place-items-center rounded-2xl bg-coral font-semibold text-ink no-underline transition-transform duration-150 hover:-translate-y-px"
-                >
-                  Book a 30-min call
-                </a>
-              </div>
-              <h2 id="form" className="m-0 pr-[200px] text-[26px] font-medium tracking-[-0.02em] md:pr-[220px] md:text-[28px]">
-                Project details
-              </h2>
+      <section id="form" className="scroll-mt-24 px-5 pt-20 md:px-8 md:pt-28">
+        <div className="mx-auto flex max-w-[860px] flex-col items-center gap-10">
+          <SplitHeadline
+            as="h2"
+            text="Tell us what you want to build. We read every message."
+            className="text-center text-[34px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[52px]"
+          />
+          <Reveal className="w-full">
+            <div className="rounded-[28px] bg-[#ecebe1] p-6 md:p-10">
               <ContactForm />
             </div>
           </Reveal>
         </div>
-      </div>
+      </section>
+
+      <section id="next" className="scroll-mt-24 px-5 py-20 md:px-8 md:py-28">
+        <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-3 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <Reveal key={s.t} delay={i * 0.06}>
+              <div className="flex h-full min-h-[220px] flex-col justify-between gap-8 rounded-[26px] p-6 md:p-7" style={{ background: s.bg, color: s.fg }}>
+                <span className="grid size-11 place-items-center rounded-full border border-current font-mono text-sm">0{i + 1}</span>
+                <div className="flex flex-col gap-1.5">
+                  <b className="text-[24px] leading-tight font-semibold tracking-[-0.02em]">{s.t}</b>
+                  <span className="text-[16px] opacity-85">{s.b}</span>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mx-auto mt-6 max-w-[1240px] font-mono text-sm text-graphite">Pakistan · UTC+5 · {overlapNote}</p>
+      </section>
+
       <SiteFooter />
     </main>
   );

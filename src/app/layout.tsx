@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Spotlight } from "@/components/spotlight";
+import { SiteNav } from "@/components/site-nav";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f1012",
+  themeColor: "#f7f7f4",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SmoothScroll />
         <Spotlight />
+        <SiteNav />
         {children}
       </body>
     </html>

@@ -44,15 +44,15 @@ export function RelayLive({ dark = false, step: forced }: { dark?: boolean; step
                 <motion.div
                   layoutId="relay-lead"
                   transition={{ type: "spring", stiffness: 260, damping: 26 }}
-                  className="min-w-0 rounded-lg bg-white p-2 text-xs md:text-sm text-ink shadow-[0_0_0_2px_#4f46e5,0_10px_20px_-10px_rgba(79,70,229,.7)]"
+                  className="min-w-0 rounded-lg bg-white p-1.5 text-[11px] text-ink sm:p-2 sm:text-xs md:text-sm shadow-[0_0_0_2px_#4f46e5,0_10px_20px_-10px_rgba(79,70,229,.7)]"
                 >
-                  <b className="block truncate font-semibold">Cedar Realty</b>
+                  <b className="block leading-tight font-semibold break-words">Cedar Realty</b>
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={step}
                       initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="block truncate font-mono text-relay"
+                      className="mt-0.5 block font-mono text-[10px] leading-tight break-words text-relay sm:text-[11px] md:text-xs"
                     >
                       {step === 0 ? "new inquiry" : step === 1 ? `score ${score}` : step === 2 ? "reply approved" : "Tue 10:00"}
                     </motion.span>

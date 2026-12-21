@@ -44,6 +44,7 @@
 html {
   background: var(--color-paper);
   scroll-padding-top: 24px;
+  overflow-x: clip;
 }
 
 body {
@@ -178,4 +179,61 @@ html.lenis body {
   .marquee-track {
     animation-duration: 80s;
   }
+}
+
+/*
+ * Page-cut notches (CoLabs layout language). A notch is a block in the colour
+ * of the surface behind (--nb) that sits in a corner of a frame or card, with
+ * two inverted corners (--nr) so the frame curves smoothly around it.
+ */
+.notch {
+  --nr: 22px;
+  position: absolute;
+  z-index: 2;
+  background: var(--nb, var(--color-paper));
+}
+.notch::before,
+.notch::after {
+  content: "";
+  position: absolute;
+  width: var(--nr);
+  height: var(--nr);
+  pointer-events: none;
+}
+.notch-tl { top: -1px; left: -1px; border-bottom-right-radius: var(--nr); }
+.notch-tl::before { top: 0; left: calc(100% - 0.5px); background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--nb, var(--color-paper)) var(--nr)); }
+.notch-tl::after { top: calc(100% - 0.5px); left: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--nb, var(--color-paper)) var(--nr)); }
+.notch-bl { bottom: -1px; left: -1px; border-top-right-radius: var(--nr); }
+.notch-bl::before { bottom: calc(100% - 0.5px); left: 0; background: radial-gradient(circle at 100% 0, transparent calc(var(--nr) - 0.5px), var(--nb, var(--color-paper)) var(--nr)); }
+.notch-bl::after { bottom: 0; left: calc(100% - 0.5px); background: radial-gradient(circle at 100% 0, transparent calc(var(--nr) - 0.5px), var(--nb, var(--color-paper)) var(--nr)); }
+.notch-br { bottom: -1px; right: -1px; border-top-left-radius: var(--nr); }
+.notch-br::before { bottom: calc(100% - 0.5px); right: 0; background: radial-gradient(circle at 0 0, transparent calc(var(--nr) - 0.5px), var(--nb, var(--color-paper)) var(--nr)); }
+.notch-br::after { bottom: 0; right: calc(100% - 0.5px); background: radial-gradient(circle at 0 0, transparent calc(var(--nr) - 0.5px), var(--nb, var(--color-paper)) var(--nr)); }
+
+/* Fixed header: the logo notch hangs from the very top-left of the screen. */
+.nav-notch { top: 0; left: 0; border-bottom-right-radius: var(--nr); }
+.nav-notch::before { top: var(--gut); left: calc(100% - 0.5px); background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--color-paper) var(--nr)); }
+.nav-notch::after { top: calc(100% - 0.5px); left: var(--gut); background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--color-paper) var(--nr)); }
+:root { --gut: 12px; }
+@media (min-width: 768px) { :root { --gut: 20px; } }
+
+/* A disc of moving art for colour cards: ridges that slowly turn. */
+.art-disc {
+  background:
+    repeating-conic-gradient(from 0deg, var(--a) 0deg 2deg, var(--b) 4deg 6deg, var(--a) 8deg),
+    var(--b);
+  -webkit-mask: radial-gradient(circle, #000 64%, transparent 65%);
+  mask: radial-gradient(circle, #000 64%, transparent 65%);
+  animation: disc-turn 24s linear infinite;
+  position: relative;
+}
+.art-disc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.45), transparent 45%), radial-gradient(circle, transparent 30%, rgba(0, 0, 0, 0.55) 70%);
+}
+@keyframes disc-turn {
+  to { transform: rotate(360deg); }
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/cta-band";
-import { PageHero } from "@/components/page-hero";
+import { FrameHero } from "@/components/frame-hero";
+import { palettes } from "@/lib/palettes";
 import { WorkIndex } from "@/components/work-index";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -12,9 +13,20 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <main>
-      <PageHero eyebrow="work" title="The work." accent="work." aside="Three products of our own, not client work. Hover one to see it run, click to open it." />
+      <FrameHero
+        crumbs={[{ label: "Home", href: "/" }, { label: "Work" }]}
+        word="The work"
+        line="Three products of our own, not client work."
+        palette={palettes.work}
+        tint="#ffe3c6"
+        seed={3}
+        actions={[
+          { label: "The three", href: "#list", down: true, bg: "#ff5a36", fg: "#111214" },
+          { label: "Book a call", href: "/contact", bg: "#f6c7ae", fg: "#7a2410" },
+        ]}
+      />
 
-      <section className="px-5 py-20 md:px-8 md:py-24">
+      <section id="list" className="scroll-mt-24 px-5 py-20 md:px-8 md:py-24">
         <div className="mx-auto max-w-[1240px]">
           <WorkIndex />
         </div>

@@ -13,6 +13,7 @@ export function SplitHeadline({
   as = "h1",
   delay = 0,
   accent,
+  style,
 }: {
   text: string;
   className?: string;
@@ -20,6 +21,7 @@ export function SplitHeadline({
   delay?: number;
   /** A word to set in coral */
   accent?: string;
+  style?: React.CSSProperties;
 }) {
   const reduce = useReducedMotion();
   const words = text.split(" ");
@@ -28,6 +30,7 @@ export function SplitHeadline({
     <Tag
       className={cn("m-0", className)}
       aria-label={text}
+      style={style}
       initial={reduce ? false : "hidden"}
       whileInView="shown"
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}

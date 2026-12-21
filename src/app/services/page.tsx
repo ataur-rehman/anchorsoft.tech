@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { CtaBand } from "@/components/cta-band";
 import { Faq } from "@/components/faq";
-import { PageHero } from "@/components/page-hero";
+import { FrameHero } from "@/components/frame-hero";
+import { palettes } from "@/lib/palettes";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteLink } from "@/components/site-link";
@@ -37,14 +38,20 @@ const faqs: [string, string][] = [
 export default function ServicesPage() {
   return (
     <main>
-      <PageHero
-        eyebrow="services"
-        title="Four things we build. All proven."
-        accent="proven"
-        aside="A senior engineer on every call and every pull request."
+      <FrameHero
+        crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
+        word="Services"
+        line="Four things we build, each proven in a product you can open."
+        palette={palettes.services}
+        tint="#ece6ff"
+        seed={4}
+        actions={[
+          { label: "What we build", href: "#list", down: true, bg: "#4f46e5", fg: "#ffffff" },
+          { label: "Questions", href: "#faq", down: true, bg: "#c9c6f6", fg: "#2b2596" },
+        ]}
       />
 
-      <section className="px-5 pt-20 pb-12 md:px-8 md:pt-24">
+      <section id="list" className="scroll-mt-24 px-5 pt-20 pb-12 md:px-8 md:pt-24">
         <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-4 md:grid-cols-2">
           {services.map((s, i) => (
             <Reveal key={s.title} delay={(i % 2) * 0.06}>
@@ -104,7 +111,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="px-5 py-12 md:px-8">
+      <section id="faq" className="scroll-mt-24 px-5 py-12 md:px-8">
         <div className="mx-auto max-w-[1240px]">
           <SplitHeadline as="h2" text="Common questions." className="mb-8 text-[34px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[56px]" />
           <Faq items={faqs} />

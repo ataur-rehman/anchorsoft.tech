@@ -1,17 +1,15 @@
-import { ArchScene } from "@/components/arch-scene";
+import { HomeHero } from "@/components/home-hero";
+import { ScrollText } from "@/components/scroll-text";
+import { StackedPills } from "@/components/stacked-pills";
 import { CtaBand } from "@/components/cta-band";
-import { HeroGlow } from "@/components/hero-glow";
-import { Magnetic } from "@/components/magnetic";
 import { Marquee } from "@/components/marquee";
 import { ProcessLine } from "@/components/process-line";
-import { Reveal } from "@/components/reveal";
 import { ServiceTiles } from "@/components/service-tiles";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
-import { SiteLink } from "@/components/site-link";
 import { SplitHeadline } from "@/components/split-headline";
 import { VelocityBand } from "@/components/velocity-band";
 import { WorldClocks } from "@/components/world-clocks";
+import { ArrowLink } from "@/components/notch-action";
 import { ProductStories } from "@/components/product-story";
 import { stories } from "@/lib/stories";
 
@@ -21,42 +19,20 @@ const industries = ["Real estate", "Agencies", "Accounting firms", "Retail", "De
 export default function Home() {
   return (
     <main>
-      {/* Hero */}
-      <div className="relative overflow-hidden bg-night px-5 pt-5 text-[#ececea] md:px-8">
-        <HeroGlow />
-        <SiteHeader />
-        <div className="relative mx-auto grid min-h-[calc(100svh-120px)] max-w-[1240px] grid-cols-1 items-center gap-6 py-12 md:grid-cols-12 md:gap-4 md:py-16">
-          <div className="flex flex-col gap-8 md:col-span-7">
-            <SplitHeadline
-              text="We build AI software that does real work."
-              accent="real"
-              delay={0.15}
-              className="text-[48px] leading-[0.98] font-medium tracking-[-0.045em] text-white sm:text-[64px] lg:text-[88px]"
-            />
-            <Reveal delay={0.6} className="flex flex-col gap-7">
-              <p className="m-0 max-w-[26em] text-lg leading-[1.5] text-mist">
-                Sales assistants, document readers and online stores. Try the three we built before you hire us.
-              </p>
-              <div className="flex flex-wrap items-center gap-3">
-                <Magnetic>
-                  <SiteLink href="/contact" className="inline-block rounded-full bg-coral px-6 py-[15px] font-semibold text-ink no-underline">
-                    Book a 30-minute call
-                  </SiteLink>
-                </Magnetic>
-                <SiteLink href="#work" className="rounded-full px-5 py-[15px] font-medium text-white no-underline underline-offset-4 hover:underline">
-                  See them work ↓
-                </SiteLink>
-              </div>
-            </Reveal>
-          </div>
-          <div className="order-first md:order-none md:col-span-5">
-            <div className="mx-auto w-[62%] max-w-[420px] md:w-full">
-              <ArchScene />
-            </div>
-          </div>
+      <HomeHero />
+      <Marquee items={industries} className="mt-6 overflow-hidden py-4 font-mono text-sm text-graphite" />
+
+      {/* Statement */}
+      <section className="px-5 pt-20 pb-10 md:px-8 md:pt-32">
+        <div className="mx-auto max-w-[1240px] md:pl-[25%]">
+          <ScrollText
+            text="We design, build and run AI software for growing businesses. It answers leads, reads documents and runs deliveries, and a person stays in charge."
+            className="text-[30px] leading-[1.12] font-medium tracking-[-0.03em] md:text-[48px]"
+          />
         </div>
-        <Marquee items={industries} className="-mx-5 border-t border-rim py-5 font-mono text-sm text-muted md:-mx-8" />
-      </div>
+      </section>
+
+      <StackedPills />
 
       <section className="pt-16 md:pt-24">
         <VelocityBand words={["Answer leads", "Read invoices", "Deliver orders", "Book meetings", "Track riders"]} />
@@ -73,13 +49,11 @@ export default function Home() {
       </section>
 
       {/* Services */}
-      <section id="services" className="bg-night px-5 py-20 md:px-8 md:py-28">
+      <section id="services" className="px-5 py-20 md:px-8 md:py-28">
         <div className="mx-auto max-w-[1240px]">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <SplitHeadline as="h2" text="What we build." className="text-[34px] leading-[1.05] font-medium tracking-[-0.03em] text-white md:text-[56px]" />
-            <SiteLink href="/services" className="text-mist no-underline hover:text-white">
-              All services →
-            </SiteLink>
+            <SplitHeadline as="h2" text="What we build." className="text-[34px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[56px]" />
+            <ArrowLink href="/services">All services</ArrowLink>
           </div>
           <ServiceTiles />
         </div>
@@ -98,7 +72,7 @@ export default function Home() {
       </section>
 
       <div id="contact">
-        <CtaBand title={"Have a product to build? Let\u2019s talk."} />
+        <CtaBand />
       </div>
       <SiteFooter />
     </main>

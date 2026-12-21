@@ -4,7 +4,7 @@ import { motion, useInView, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Story } from "@/lib/stories";
 import { cn } from "@/lib/utils";
-import { GoArrow } from "./go-arrow";
+import { RoundArrow } from "./notch-action";
 import { LiveVisual } from "./live-visuals";
 import { SiteLink } from "./site-link";
 
@@ -35,23 +35,26 @@ export function ProductStory({ story, index }: { story: Story; index: number }) 
   const dim = useTransform(scrollYProgress, [0, 1], wide ? [0, 0.35] : [0, 0]);
 
   return (
-    <div ref={wrap} className="lg:sticky lg:top-6 lg:h-[calc(100vh-48px)] lg:max-h-[680px]">
+    <div ref={wrap} className="lg:sticky lg:top-[100px] lg:h-[calc(100vh-124px)] lg:max-h-[680px]">
       <motion.article
-        style={{ scale, "--s": "#f7f7f4", background: story.color } as never}
+        style={{ scale, background: story.color }}
         initial={{ clipPath: "inset(10% 5% 0% 5% round 32px)", opacity: 0.4 }}
-        whileInView={{ clipPath: "inset(0% 0% 0% 0% round 0px)", opacity: 1 }}
+        whileInView={{ clipPath: "inset(0% 0% 0% 0% round 32px)", opacity: 1 }}
         viewport={{ once: true, margin: "-10% 0px" }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="cut relative grid h-full origin-top grid-cols-1 gap-8 p-6 text-white md:p-10 lg:grid-cols-12"
+        className="relative grid h-full origin-top grid-cols-1 gap-8 rounded-[28px] p-6 pb-24 text-white md:rounded-[36px] md:p-10 md:pb-24 lg:grid-cols-12 lg:pb-10"
       >
         <motion.div style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit] bg-night" aria-hidden="true" />
-        <div className="tab">
-          <SiteLink className="go bg-ink text-white" href={`/work/${story.slug}`} aria-label={`Open the ${story.name} case study`}>
-            <GoArrow />
-          </SiteLink>
-        </div>
+        <span className="absolute right-[84px] bottom-5 z-[3] text-[17px] font-medium text-white md:right-[96px] md:bottom-6">Open case study</span>
+        <SiteLink
+          href={`/work/${story.slug}`}
+          aria-label={`Open the ${story.name} case study`}
+          className="group notch notch-br z-[3] p-2 no-underline"
+        >
+          <RoundArrow />
+        </SiteLink>
 
-        <div className="flex flex-col gap-7 pr-14 lg:col-span-5 lg:pr-0">
+        <div className="flex flex-col gap-7 lg:col-span-5">
           <div className="flex flex-col gap-3">
             <span className="font-mono text-sm text-white/65">
               0{index + 1} · {story.kind}
@@ -108,10 +111,10 @@ export function ProductStory({ story, index }: { story: Story; index: number }) 
             })}
           </ol>
 
-          <span className="mt-auto text-sm text-white/65">For {story.forWho.toLowerCase()}</span>
+          <span className="mt-auto pb-2 text-sm text-white/65">For {story.forWho.toLowerCase()}</span>
         </div>
 
-        <div className="relative z-[1] min-h-[300px] sm:min-h-[360px] lg:col-span-7 lg:min-h-0">
+        <div className="relative z-[1] min-h-[300px] sm:min-h-[360px] lg:col-span-7 lg:mb-14 lg:min-h-0">
           <div className="absolute inset-0 flex flex-col">
             <span className="mb-3 flex items-center gap-2 font-mono text-xs text-white/65">
               <span className="size-1.5 animate-pulse rounded-full bg-coral" />

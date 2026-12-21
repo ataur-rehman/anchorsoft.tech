@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
 import { ArchFlow } from "@/components/arch-flow";
 import { CtaBand } from "@/components/cta-band";
-import { GoArrow } from "@/components/go-arrow";
-import { Magnetic } from "@/components/magnetic";
+import { NotchArrow } from "@/components/notch-action";
+import { OutcomeVisual } from "@/components/outcome-visuals";
 import { ProcessLine } from "@/components/process-line";
 import { Reveal } from "@/components/reveal";
 import { ScreenGallery } from "@/components/screen-gallery";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { FrameHero } from "@/components/frame-hero";
+import { palettes } from "@/lib/palettes";
 import { SiteLink } from "@/components/site-link";
 import { SplitHeadline } from "@/components/split-headline";
 import { getProduct, products } from "@/lib/products";
@@ -42,46 +42,42 @@ export default async function CaseStudy({ params }: Props) {
 
   return (
     <main>
-      {/* Hero */}
-      <div className="relative overflow-hidden px-5 pt-5 pb-40 text-white md:px-8 md:pb-56" style={{ background: p.accent }}>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-60"
-          style={{ background: "radial-gradient(900px circle at 85% 10%, rgba(255,255,255,0.14), transparent 60%)" }}
-        />
-        <SiteHeader />
-        <div className="relative mx-auto max-w-[1240px]">
-          <div className="mt-10 flex gap-2 text-sm text-white/65">
-            <SiteLink href="/work" className="no-underline hover:text-white">Work</SiteLink>
-            <span aria-hidden="true">/</span>
-            <span className="text-white">{p.name}</span>
-          </div>
-          <div className="mt-8 grid grid-cols-1 items-end gap-8 md:grid-cols-12">
-            <div className="flex flex-col gap-5 md:col-span-8">
-              <span className="font-mono text-sm text-white/70">{story.kind}</span>
-              <SplitHeadline text={p.name} className="text-[72px] leading-[.9] font-medium tracking-[-0.05em] md:text-[136px]" />
-              <Reveal delay={0.3}>
-                <p className="m-0 max-w-[22em] text-2xl leading-[1.25] md:text-[32px]">{story.what}</p>
-              </Reveal>
-            </div>
-            <Reveal delay={0.45} className="flex flex-col gap-4 md:col-span-4">
-              <span className="text-white/75">For {story.forWho.toLowerCase()}</span>
-              <span className="flex w-fit items-center gap-2 rounded-full bg-white/12 px-3.5 py-2 font-mono text-sm">
-                <span className={p.status === "working" ? "size-2 animate-pulse rounded-full bg-[#4ade80]" : "size-2 rounded-full bg-[#fbbf24]"} />
-                {p.status === "working" ? "Working product · live demo link soon" : "Designed · build planned"}
-              </span>
-              <Magnetic>
-                <SiteLink href="/contact" className="inline-block rounded-full bg-coral px-6 py-[15px] font-semibold text-ink no-underline">
-                  Build something like this
-                </SiteLink>
-              </Magnetic>
-            </Reveal>
-          </div>
-        </div>
-      </div>
+      <FrameHero
+        crumbs={[{ label: "Work", href: "/work" }, { label: p.name }]}
+        word={p.name}
+        line={story.what}
+        palette={palettes[p.slug as keyof typeof palettes]}
+        tint={palettes[p.slug as keyof typeof palettes][3]}
+        seed={p.slug.length}
+        actions={[
+          { label: "Screens", href: "#screens", down: true, bg: p.slug === "ledgerlens" ? "#10b981" : p.accent, fg: p.slug === "ledgerlens" ? "#03140e" : "#ffffff" },
+          { label: "Build one", href: "/contact", bg: p.accentSoft, fg: p.accentText },
+        ]}
+      />
 
-      {/* Product screens, overlapping the hero */}
-      <section className="relative -mt-28 px-5 md:-mt-40 md:px-8">
+      {/* Facts */}
+      <section className="px-5 pt-10 md:px-8 md:pt-14">
+        <dl className="mx-auto m-0 grid max-w-[1240px] grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="flex flex-col gap-1 rounded-[20px] bg-white px-5 py-4">
+            <dt className="text-sm text-graphite">What it is</dt>
+            <dd className="m-0 text-[17px] font-medium">{story.kind}</dd>
+          </div>
+          <div className="flex flex-col gap-1 rounded-[20px] bg-white px-5 py-4">
+            <dt className="text-sm text-graphite">Built for</dt>
+            <dd className="m-0 text-[17px] font-medium">{story.forWho}</dd>
+          </div>
+          <div className="flex flex-col gap-1 rounded-[20px] bg-white px-5 py-4">
+            <dt className="text-sm text-graphite">Status</dt>
+            <dd className="m-0 flex items-center gap-2 text-[17px] font-medium">
+              <span className={p.status === "working" ? "size-2 rounded-full bg-[#22c55e]" : "size-2 rounded-full bg-[#f59e0b]"} />
+              {p.status === "working" ? "Working. Live demo link soon." : "Designed. Build planned."}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      {/* Product screens */}
+      <section id="screens" className="relative scroll-mt-24 px-5 pt-6 md:px-8">
         <Reveal className="mx-auto max-w-[1240px]">
           <ScreenGallery screens={gallery.screens} accent={p.accent === "#0b1220" ? "#10b981" : p.accent} url={gallery.url} />
           <p className="m-0 mt-3 text-sm text-graphite">
@@ -97,11 +93,15 @@ export default async function CaseStudy({ params }: Props) {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {p.outcomes.map((o, i) => (
               <Reveal key={o.title} delay={i * 0.08}>
-                <div className="group flex h-full flex-col gap-10 rounded-3xl bg-white p-7 ring-1 ring-line transition-transform duration-300 hover:-translate-y-1.5">
-                  <span className="grid size-12 place-items-center rounded-2xl text-white transition-transform duration-500 group-hover:rotate-[-8deg]" style={{ background: p.accent }}>
-                    <Check size={22} aria-hidden="true" />
-                  </span>
-                  <div className="flex flex-col gap-2">
+                <div className="group flex h-full flex-col gap-6 rounded-3xl bg-white p-3 ring-1 ring-line transition-transform duration-300 hover:-translate-y-1.5">
+                  <div
+                    className="relative h-[220px] overflow-hidden rounded-[18px]"
+                    style={{ background: p.slug === "ledgerlens" ? "radial-gradient(120% 90% at 100% 0%, #0f3b2e 0%, #0b1220 60%)" : p.accent }}
+                  >
+                    <OutcomeVisual slug={p.slug} index={i} />
+                  </div>
+                  <div className="flex flex-col gap-2 px-4 pb-5">
+                    <span className="font-mono text-xs" style={{ color: p.accentText }}>0{i + 1}</span>
                     <b className="text-2xl leading-tight font-semibold tracking-[-0.02em]">{o.title}</b>
                     <span className="text-base leading-normal text-graphite">{o.body}</span>
                   </div>
@@ -113,11 +113,13 @@ export default async function CaseStudy({ params }: Props) {
       </section>
 
       {/* The journey */}
-      <section className="bg-night px-5 py-24 text-white md:px-8 md:py-32">
+      <section className="px-[var(--gut)]">
+        <div className="rounded-[28px] bg-night px-5 py-20 text-white md:rounded-[36px] md:px-8 md:py-28">
         <div className="mx-auto max-w-[1240px]">
           <SplitHeadline as="h2" text="One job, start to finish." className={`mb-4 ${h2}`} />
           <p className="m-0 mb-14 text-lg text-mist">The full journey the demo walks through, in 90 seconds.</p>
           <ProcessLine steps={p.story.map((title, i) => ({ when: times[i], title }))} color="#ff5a36" cols="md:grid-cols-6" dark />
+        </div>
         </div>
       </section>
 
@@ -148,19 +150,17 @@ export default async function CaseStudy({ params }: Props) {
       <section className="px-5 pb-16 md:px-8">
         <SiteLink
           href={`/work/${next.slug}`}
-          className="cut spot group mx-auto flex max-w-[1240px] flex-col gap-3 p-8 text-white no-underline md:p-12"
-          style={{ "--s": "#f7f7f4", background: next.accent } as React.CSSProperties}
+          className="group relative mx-auto flex max-w-[1240px] flex-col gap-3 overflow-hidden rounded-[28px] p-8 pb-24 text-white no-underline md:rounded-[36px] md:p-12 md:pb-12"
+          style={{ background: next.accent }}
         >
-          <div className="tab">
-            <span className="go bg-ink text-white" aria-hidden="true"><GoArrow /></span>
-          </div>
           <span className="font-mono text-sm text-white/70">Next product</span>
           <b className="text-[48px] leading-none font-medium tracking-[-0.04em] transition-transform duration-300 group-hover:translate-x-2 md:text-[88px]">{next.name}</b>
-          <span className="text-lg text-white/80">{stories.find((s) => s.slug === next.slug)!.what}</span>
+          <span className="max-w-[24em] text-lg text-white/80">{stories.find((s) => s.slug === next.slug)!.what}</span>
+          <NotchArrow label="Open it" tone="light" />
         </SiteLink>
       </section>
 
-      <CtaBand title={`Want something like ${p.name}? Let\u2019s talk.`} />
+      <CtaBand title={`Want something like ${p.name}?`} />
       <SiteFooter />
     </main>
   );

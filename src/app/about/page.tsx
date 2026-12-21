@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/cta-band";
-import { PageHero } from "@/components/page-hero";
+import { FrameHero } from "@/components/frame-hero";
+import { palettes } from "@/lib/palettes";
 import { Reveal } from "@/components/reveal";
 import { ScrollText } from "@/components/scroll-text";
 import { SiteFooter } from "@/components/site-footer";
@@ -28,14 +29,20 @@ const facts = [
 export default function AboutPage() {
   return (
     <main>
-      <PageHero
-        eyebrow="about"
-        title="Built in Pakistan. Shipped worldwide."
-        accent="Shipped"
-        aside="We named ourselves for the job: keep your product steady while it grows."
+      <FrameHero
+        crumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
+        word="About us"
+        line="Built in Pakistan. Shipped worldwide."
+        palette={palettes.about}
+        tint="#f6e2d0"
+        seed={5}
+        actions={[
+          { label: "Our story", href: "#story", down: true, bg: "#7c4f32", fg: "#ffffff" },
+          { label: "Book a call", href: "/contact", bg: "#f1d5bd", fg: "#5a3018" },
+        ]}
       />
 
-      <section className="px-5 pt-20 pb-12 md:px-8 md:pt-24">
+      <section id="story" className="scroll-mt-24 px-5 pt-20 pb-12 md:px-8 md:pt-24">
         <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-4 md:grid-cols-12 md:gap-6">
           <span className="font-mono text-sm text-graphite md:col-span-3">our story</span>
           <ScrollText
