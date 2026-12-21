@@ -23,7 +23,7 @@ export default function Home() {
       <Marquee items={industries} className="mt-6 overflow-hidden py-4 font-mono text-sm text-graphite" />
 
       {/* Statement */}
-      <section className="px-5 pt-20 pb-10 md:px-8 md:pt-32">
+      <section className="px-5 pt-14 pb-10 md:px-8 md:pt-32">
         <div className="mx-auto max-w-[1240px] md:pl-[25%]">
           <ScrollText
             text="We design, build and run AI software for growing businesses. It answers leads, reads documents and runs deliveries, and a person stays in charge."
@@ -38,7 +38,7 @@ export default function Home() {
         <VelocityBand words={["Answer leads", "Read invoices", "Deliver orders", "Book meetings", "Track riders"]} />
       </section>
 
-      <section id="work" className="px-5 py-20 md:px-8 md:py-28">
+      <section id="work" className="px-5 py-14 md:px-8 md:py-28">
         <div className="mx-auto max-w-[1240px]">
           <div className="mb-12 flex flex-col gap-4">
             <SplitHeadline as="h2" text="Three products. Watch each one work." accent="work." className="max-w-[14em] text-[34px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[56px]" />
@@ -49,7 +49,7 @@ export default function Home() {
       </section>
 
       {/* Services */}
-      <section id="services" className="px-5 py-20 md:px-8 md:py-28">
+      <section id="services" className="px-5 py-14 md:px-8 md:py-28">
         <div className="mx-auto max-w-[1240px]">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <SplitHeadline as="h2" text="What we build." className="text-[34px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[56px]" />
@@ -60,7 +60,7 @@ export default function Home() {
       </section>
 
       {/* Process */}
-      <section id="process" className="px-5 py-20 md:px-8 md:py-28">
+      <section id="process" className="px-5 py-14 md:px-8 md:py-28">
         <div className="mx-auto max-w-[1240px]">
           <SplitHeadline as="h2" text="How a project runs." className="mb-14 max-w-[17em] text-[34px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[56px]" />
           <ProcessLine />

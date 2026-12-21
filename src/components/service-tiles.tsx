@@ -28,13 +28,13 @@ export function ServiceTiles() {
         const el = e.currentTarget;
         setAt(Math.round((el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth)) * (services.length - 1)));
       }}
-      className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
+      className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pt-1 pb-2 [scrollbar-width:none] md:mx-0 [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
       {services.map(({ title, proof, bg, fg, b, art, hue }, i) => (
         <motion.div
           key={title}
-          className="w-[78%] shrink-0 snap-start md:w-auto"
-          initial={reduce ? false : { opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          className="w-[78%] shrink-0 snap-start min-[520px]:w-[46%] md:w-auto"
+          initial={reduce ? false : { opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-10% 0px" }}
           transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
         >

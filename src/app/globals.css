@@ -212,6 +212,7 @@ html.lenis body {
 
 /* Fixed header: the logo notch hangs from the very top-left of the screen. */
 .nav-notch { top: 0; left: 0; border-bottom-right-radius: var(--nr); }
+@media (max-width: 767.98px) { .nav-notch::before, .nav-notch::after { display: none; } }
 .nav-notch::before { top: var(--gut); left: calc(100% - 0.5px); background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--color-paper) var(--nr)); }
 .nav-notch::after { top: calc(100% - 0.5px); left: var(--gut); background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--color-paper) var(--nr)); }
 :root { --gut: 12px; }

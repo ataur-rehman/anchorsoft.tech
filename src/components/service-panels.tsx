@@ -26,7 +26,7 @@ export type ServicePanel = {
 export function ServicePanels({ items }: { items: ServicePanel[] }) {
   return (
     <div className="flex flex-col gap-4">
-      <nav aria-label="Services" className="-mx-5 mb-4 flex gap-2 overflow-x-auto px-5 py-1 md:mx-0 md:flex-wrap md:justify-center md:px-0">
+      <nav aria-label="Services" className="-mx-5 mb-4 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] md:mx-0 [&::-webkit-scrollbar]:hidden md:flex-wrap md:justify-center md:px-0">
         {items.map((it, i) => (
           <a
             key={it.title}

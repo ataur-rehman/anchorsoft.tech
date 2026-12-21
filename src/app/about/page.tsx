@@ -43,7 +43,7 @@ export default function AboutPage() {
         ]}
       />
 
-      <section id="story" className="scroll-mt-24 px-5 pt-20 pb-12 md:px-8 md:pt-24">
+      <section id="story" className="scroll-mt-24 px-5 pt-14 pb-12 md:px-8 md:pt-24">
         <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-4 md:grid-cols-12 md:gap-6">
           <span className="font-mono text-sm text-graphite md:col-span-3">our story</span>
           <ScrollText

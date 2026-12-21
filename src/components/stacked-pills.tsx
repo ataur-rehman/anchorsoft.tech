@@ -16,7 +16,7 @@ export function StackedPills() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "center 45%"] });
   return (
-    <section ref={ref} className="flex flex-col items-center gap-8 px-5 py-20 md:py-28">
+    <section ref={ref} className="flex flex-col items-center gap-8 px-5 py-14 md:py-28">
       <div className="flex flex-col items-center">
         {pills.map((p, i) => (
           <Pill key={p.text} p={scrollYProgress} i={i} {...p} />

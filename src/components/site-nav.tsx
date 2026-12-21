@@ -29,6 +29,9 @@ export function SiteNav() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+      {/* On phones a plain bar sits behind the logo and menu, so page content
+          never shows through beside them while scrolling. */}
+      <div className="pointer-events-auto absolute inset-x-0 top-0 h-[64px] bg-paper md:hidden" aria-hidden="true" />
       <div className="notch nav-notch pointer-events-auto flex h-[64px] items-center pr-4 pl-[calc(var(--gut)+6px)] md:h-[84px] md:pr-6">
         <SiteLink href="/" aria-label="AnchorSoft Systems home" className="no-underline">
           <Logo tone="light" />

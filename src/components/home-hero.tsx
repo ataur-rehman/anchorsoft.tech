@@ -41,7 +41,7 @@ function LocalTime() {
   return (
     <SiteLink
       href="/contact"
-      className="group relative col-span-2 flex min-h-[180px] flex-col justify-between overflow-hidden rounded-[26px] bg-[#13372b] p-5 text-white no-underline md:p-6 lg:col-span-1 lg:min-h-0"
+      className="group relative col-span-2 flex min-h-[180px] flex-col justify-between overflow-hidden rounded-[26px] bg-[#13372b] min-[520px]:col-span-1 p-5 text-white no-underline md:p-6 lg:col-span-1 lg:min-h-0"
     >
       <span className="flex items-center gap-2 font-mono text-xs text-white/70">
         <span className={`size-2 rounded-full ${open ? "animate-pulse bg-[#4ade80]" : "bg-[#fbbf24]"}`} />
@@ -79,7 +79,7 @@ export function HomeHero() {
   const tint = tints[story.slug];
 
   return (
-    <section className="px-[var(--gut)] pt-[var(--gut)]">
+    <section className="px-[var(--gut)] pt-[72px] md:pt-[var(--gut)]">
       <div className="grid grid-cols-1 gap-2.5 md:gap-3 lg:h-[calc(100svh-var(--gut)*2)] lg:min-h-[640px] lg:grid-cols-[1fr_minmax(280px,22%)]">
         {/* The frame */}
         <div ref={ref} className="relative h-[78svh] min-h-[520px] lg:h-auto lg:min-h-0">
@@ -106,7 +106,7 @@ export function HomeHero() {
         </div>
 
         {/* Tiles */}
-        <div className="grid grid-cols-2 gap-2.5 md:gap-3 lg:grid-cols-1 lg:grid-rows-[auto_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-2.5 min-[520px]:grid-cols-3 md:gap-3 lg:grid-cols-1 lg:grid-rows-[auto_1fr_1fr]">
           <button
             type="button"
             onClick={() => setF((f + 1) % facts.length)}

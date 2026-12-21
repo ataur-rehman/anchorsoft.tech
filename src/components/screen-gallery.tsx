@@ -27,7 +27,7 @@ export function ScreenGallery({ screens, accent, url }: { screens: Screen[]; acc
   const s = screens[i];
   return (
     <div ref={ref} className="flex flex-col gap-4">
-      <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Product screens">
+      <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden" role="tablist" aria-label="Product screens">
         {screens.map((sc, n) => {
           const on = n === i;
           return (
@@ -66,7 +66,7 @@ export function ScreenGallery({ screens, accent, url }: { screens: Screen[]; acc
           <span className="size-2.5 rounded-full bg-[#ff5f57]" />
           <span className="size-2.5 rounded-full bg-[#febc2e]" />
           <span className="size-2.5 rounded-full bg-[#28c840]" />
-          <span className="ml-3 truncate rounded-md bg-white px-3 py-1 font-mono text-xs text-graphite">{url}</span>
+          <span className="ml-3 truncate rounded-md bg-white px-3 py-1 font-mono text-xs text-graphite">{`${url.split("/")[0]}/${s.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}</span>
         </div>
         <div className="relative aspect-[4/3] overflow-hidden bg-[#f8fafc] md:aspect-[16/10]">
           <AnimatePresence initial={false} mode="popLayout">

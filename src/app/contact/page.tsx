@@ -33,7 +33,7 @@ export default function ContactPage() {
         ]}
       />
 
-      <section id="form" className="scroll-mt-24 px-5 pt-20 md:px-8 md:pt-28">
+      <section id="form" className="scroll-mt-24 px-5 pt-14 md:px-8 md:pt-28">
         <div className="mx-auto flex max-w-[860px] flex-col items-center gap-10">
           <SplitHeadline
             as="h2"
@@ -48,7 +48,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section id="next" className="scroll-mt-24 px-5 py-20 md:px-8 md:py-28">
+      <section id="next" className="scroll-mt-24 px-5 py-14 md:px-8 md:py-28">
         <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-3 md:grid-cols-3">
           {steps.map((s, i) => (
             <Reveal key={s.t} delay={i * 0.06}>

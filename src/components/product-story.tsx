@@ -76,7 +76,7 @@ export function ProductStory({ story, index }: { story: Story; index: number }) 
                     }}
                     className={cn(
                       "flex w-full cursor-pointer gap-4 rounded-2xl p-3 text-left transition-[background-color,opacity] duration-300",
-                      on ? "bg-white/12 opacity-100" : "opacity-55 hover:opacity-85",
+                      on ? "bg-white/12 opacity-100" : "opacity-75 hover:opacity-100",
                     )}
                     aria-current={on || undefined}
                   >
