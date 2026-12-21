@@ -14,9 +14,9 @@ const needs = ["AI agent or automation", "Document AI", "CRM or internal tool", 
 /**
  * Public Web3Forms access key. It is safe to ship: it only lets the form
  * deliver to the inbox it was created for, and that address never appears
- * in this code or in the page. Set NEXT_PUBLIC_WEB3FORMS_KEY in Vercel.
+ * in this code or in the page. NEXT_PUBLIC_WEB3FORMS_KEY overrides it.
  */
-const formKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
+const formKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "f1543934-bd6e-45a3-8fff-96262994d260";
 
 type Status = "idle" | "sending" | "sent" | "error" | "offline";
 
