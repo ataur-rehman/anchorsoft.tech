@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-export type LineArtMode = "rings" | "streams" | "gauges" | "orbits" | "bloom" | "dots" | "spiral" | "knot";
+export type LineArtMode = "rings" | "streams" | "gauges" | "orbits" | "bloom" | "dots" | "spiral" | "knot" | "terrain" | "globe";
 
 type Props = {
   mode: LineArtMode;
@@ -37,6 +37,42 @@ function draw(x: CanvasRenderingContext2D, w: number, h: number, t: number, mode
         x.arc(p * gx, q * gy - z * gy * 0.6, Math.max(1, w / 220) * (0.6 + z * 1.4), 0, 7);
         x.fill();
       }
+    return;
+  }
+
+  if (mode === "globe") {
+    // A turning sphere of light points, nearer points larger and brighter.
+    const gx = w * 0.5, gy = h * 0.5, R = Math.min(w, h) * 0.38, rot = t * 0.25, tl = 0.35;
+    for (let la = 1; la < 18; la++) {
+      const ph = (la / 18) * Math.PI;
+      for (let lo = 0; lo < 36; lo++) {
+        const th = (lo / 36) * Math.PI * 2 + rot;
+        const X = Math.sin(ph) * Math.cos(th), Y = Math.cos(ph), Z = Math.sin(ph) * Math.sin(th);
+        const y2 = Y * Math.cos(tl) - Z * Math.sin(tl), z = (Y * Math.sin(tl) + Z * Math.cos(tl) + 1) / 2;
+        x.fillStyle = `hsla(${hue[0] + (hue[1] - hue[0]) * z},85%,${45 + z * 35}%,${0.08 + z * 0.85})`;
+        x.beginPath();
+        x.arc(gx + X * R, gy + y2 * R, Math.max(0.8, w / 260) * (0.4 + z * 1.1), 0, 7);
+        x.fill();
+      }
+    }
+    return;
+  }
+
+  if (mode === "terrain") {
+    // Rows of lines in perspective, lifted by a slow swell in the middle.
+    for (let j = 0; j < N; j++) {
+      const d = (j + 1) / N, Y0 = h * (0.28 + 0.72 * d ** 1.5), amp = h * 0.16 * d, sc = 0.55 + 0.6 * d;
+      x.lineWidth = Math.max(1, w / 600) * (0.6 + d * 1.6);
+      x.strokeStyle = `hsla(${hue[0] + (hue[1] - hue[0]) * (1 - d)},80%,${58 + 20 * (1 - d)}%,${0.15 + 0.75 * d})`;
+      x.beginPath();
+      for (let a = 0; a <= 100; a++) {
+        const u = a / 100, X = w * 0.5 + (u - 0.5) * w * sc * 1.25, r = Math.hypot((u - 0.5) * 2.2, (d - 0.55) * 2.4);
+        const Y = Y0 - amp * Math.exp(-r * r * 1.6) * (1.1 + 0.5 * Math.sin(t * 0.9 - r * 5)) - h * 0.015 * Math.sin(u * 9 + t + j);
+        if (a) x.lineTo(X, Y);
+        else x.moveTo(X, Y);
+      }
+      x.stroke();
+    }
     return;
   }
 

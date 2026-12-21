@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 };
 
 const values: { title: string; body: string; bg: string; fg: string; b: string; art: LineArtMode; hue: [number, number] }[] = [
-  { title: "Show, then tell", body: "Every claim links to something you can click.", bg: "#f6c7ae", fg: "#4a1406", b: "#4a1406", art: "bloom", hue: [12, 30] },
-  { title: "Small and senior", body: "The people building it are on your calls.", bg: "#c9c6f6", fg: "#1e1a6b", b: "#1e1a7a", art: "knot", hue: [248, 265] },
+  { title: "Show, then tell", body: "Every claim links to something you can click.", bg: "#f6c7ae", fg: "#4a1406", b: "#4a1406", art: "terrain", hue: [12, 30] },
+  { title: "Small and senior", body: "The people building it are on your calls.", bg: "#c9c6f6", fg: "#1e1a6b", b: "#1e1a7a", art: "globe", hue: [248, 265] },
   { title: "Boring where it matters", body: "Typed code, tests and logs that outlast launch.", bg: "#bfeedd", fg: "#053b2c", b: "#03140e", art: "dots", hue: [150, 170] },
   { title: "Honest numbers", body: "Real test results, even the imperfect ones.", bg: "#dfe8a6", fg: "#2a3209", b: "#20260a", art: "spiral", hue: [66, 80] },
 ];
