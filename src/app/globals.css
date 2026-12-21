@@ -30,11 +30,11 @@
   /* Product accents */
   --color-relay: #4f46e5;
   --color-relay-soft: #e8e7fc;
-  --color-ledger: #1b2a4a;
-  --color-ledger-soft: #e3eef0;
-  --color-teal: #0f8f84;
-  --color-teal-ink: #0b6e66;
-  --color-teal-glow: #6fe0d4;
+  --color-ledger: #0b1220;
+  --color-ledger-soft: #e3f3ec;
+  --color-teal: #10b981;
+  --color-teal-ink: #047857;
+  --color-teal-glow: #6ee7b7;
   --color-market: #1f7a4d;
   --color-market-soft: #e4efe8;
 
@@ -73,20 +73,20 @@ body {
  */
 .cut {
   position: relative;
-  overflow: hidden;
   border-radius: 24px 0 24px 24px;
 }
+/* The tab overhangs the card edge by 1px so no sliver of card colour shows. */
 .tab {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 68px;
-  height: 68px;
+  top: -1px;
+  right: -1px;
+  width: 69px;
+  height: 69px;
   background: var(--s);
   border-bottom-left-radius: 24px;
   display: flex;
   align-items: flex-end;
-  padding: 0 8px 8px 0;
+  padding: 0 9px 9px 0;
   box-sizing: border-box;
   z-index: 1;
 }

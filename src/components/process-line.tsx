@@ -17,10 +17,12 @@ export function ProcessLine({
   steps = defaultSteps,
   color = "#ff5a36",
   cols = "md:grid-cols-5",
+  dark = false,
 }: {
   steps?: { when: string; title: string }[];
   color?: string;
   cols?: string;
+  dark?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 45%"] });
@@ -28,7 +30,7 @@ export function ProcessLine({
   return (
     <div ref={ref} className="relative">
       {/* line: vertical on mobile, horizontal from md */}
-      <div className="absolute top-0 bottom-0 left-[11px] w-0.5 bg-line md:top-[11px] md:right-0 md:bottom-auto md:left-0 md:h-0.5 md:w-auto" />
+      <div style={{ background: dark ? "#3a3b40" : "#e3e3de" }} className="absolute top-0 bottom-0 left-[11px] w-0.5 md:top-[11px] md:right-0 md:bottom-auto md:left-0 md:h-0.5 md:w-auto" />
       <motion.div
         className="absolute top-0 bottom-0 left-[11px] w-0.5 origin-top md:hidden"
         style={{ scaleY: p, background: color }}
@@ -39,7 +41,7 @@ export function ProcessLine({
       />
       <ol className={cn("relative m-0 grid list-none grid-cols-1 gap-8 p-0 md:gap-4", cols)}>
         {steps.map((s, i) => (
-          <Step key={s.title} i={i} n={steps.length} p={p} color={color} {...s} last={i === steps.length - 1} />
+          <Step key={s.title} i={i} n={steps.length} p={p} color={color} {...s} dark={dark} last={i === steps.length - 1} />
         ))}
       </ol>
     </div>
@@ -54,6 +56,7 @@ function Step({
   when,
   title,
   last,
+  dark,
 }: {
   i: number;
   n: number;
@@ -62,6 +65,7 @@ function Step({
   when: string;
   title: string;
   last: boolean;
+  dark: boolean;
 }) {
   const at = i / (n - 1);
   const on = useTransform(p, [Math.max(0, at - 0.08), at + 0.02], [0, 1]);
@@ -70,11 +74,11 @@ function Step({
   return (
     <li className="flex gap-4 pl-0 md:flex-col md:gap-5">
       <motion.span
-        className="relative z-10 size-6 shrink-0 rounded-full border-[5px] border-paper"
-        style={{ scale, background: last ? color : "#111214" }}
+        className="relative z-10 size-6 shrink-0 rounded-full border-[5px]"
+        style={{ scale, background: last ? color : dark ? "#f7f7f4" : "#111214", borderColor: dark ? "#0f1012" : "#f7f7f4" }}
       />
       <motion.div style={{ opacity }} className="flex flex-col gap-1">
-        <span className="font-mono text-sm text-graphite">{when}</span>
+        <span className={cn("font-mono text-sm", dark ? "text-muted" : "text-graphite")}>{when}</span>
         <b className="text-xl leading-tight font-semibold tracking-[-0.01em] md:text-xl">{title}</b>
       </motion.div>
     </li>

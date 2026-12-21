@@ -37,7 +37,7 @@ export const stories: Story[] = [
     kind: "Document AI",
     what: "Reads your invoices and shows where every number came from.",
     forWho: "Accounting firms and professional services",
-    color: "#1b2a4a",
+    color: "#0b1220",
     steps: 6,
     map: [0, 1, 1, 1, 1, 2],
     captions: [

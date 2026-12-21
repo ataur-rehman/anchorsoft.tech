@@ -8,6 +8,10 @@ export type Product = {
   tagline: string;
   cardBlurb: string;
   audience: string;
+  /** "working": built and runs; "designed": design and architecture done, build planned */
+  status: "working" | "designed";
+  /** What a business gets, in plain words */
+  outcomes: { title: string; body: string }[];
   accent: string;
   accentSoft: string;
   /** Colour used for small text on light ground (passes contrast) */
@@ -33,6 +37,12 @@ export const products: Product[] = [
     cardBlurb:
       "Captures inquiries, qualifies leads with reasons, and books the meeting.",
     audience: "Agencies, real estate teams and service businesses",
+    status: "working",
+    outcomes: [
+      { title: "No lead waits", body: "Every inquiry gets a reply drafted in minutes, day or night." },
+      { title: "Focus on the right calls", body: "Each lead is scored with a plain reason, so your team knows who to call first." },
+      { title: "Meetings book themselves", body: "Approved replies offer times, and the meeting lands in your calendar." },
+    ],
     accent: "#4f46e5",
     accentSoft: "#e8e7fc",
     accentText: "#4f46e5",
@@ -83,9 +93,15 @@ export const products: Product[] = [
     cardBlurb:
       "Turns invoices into reviewed records, and answers questions with page citations.",
     audience: "Accounting firms and professional services",
-    accent: "#1b2a4a",
-    accentSoft: "#e3eef0",
-    accentText: "#1b2a4a",
+    status: "designed",
+    outcomes: [
+      { title: "No more retyping", body: "Invoices and receipts become clean records automatically." },
+      { title: "People stay in control", body: "Anything the AI is unsure about goes to a person to check side by side." },
+      { title: "Answers you can trust", body: "Ask a question and get the answer with the exact page it came from." },
+    ],
+    accent: "#0b1220",
+    accentSoft: "#e3f3ec",
+    accentText: "#047857",
     problem:
       "Staff retype invoices by hand, and nobody can say where a number came from.",
     built:
@@ -105,7 +121,7 @@ export const products: Product[] = [
       "AI assistant with clickable sources",
     ],
     stack:
-      "Next.js · FastAPI · PostgreSQL · pgvector · object storage · OCR · retrieval and reranking",
+      "Next.js · TypeScript · FastAPI · PostgreSQL · pgvector · Redis · Celery · S3 storage · OCR · LLMs",
     architecture: [
       { title: "Next.js app", body: "Upload, review, ask" },
       { title: "FastAPI", body: "Documents, roles, audit" },
@@ -133,6 +149,12 @@ export const products: Product[] = [
     cardBlurb:
       "One real order from storefront to rider to doorstep, without overselling.",
     audience: "Retailers and delivery businesses",
+    status: "working",
+    outcomes: [
+      { title: "Never oversell", body: "Stock is held the moment an order is placed." },
+      { title: "Dispatch without phone calls", body: "Orders flow from shop to packing to rider in one system." },
+      { title: "Customers stop asking where", body: "They follow their order live, right to the door." },
+    ],
     accent: "#1f7a4d",
     accentSoft: "#e4efe8",
     accentText: "#1f7a4d",

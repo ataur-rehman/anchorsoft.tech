@@ -7,7 +7,7 @@ import { SiteLink } from "./site-link";
 
 const services = [
   { title: "AI that answers your leads", proof: "Relay", Icon: Bot, tint: "#4f46e5" },
-  { title: "AI that reads your documents", proof: "LedgerLens", Icon: FileSearch, tint: "#0f8f84" },
+  { title: "AI that reads your documents", proof: "LedgerLens", Icon: FileSearch, tint: "#10b981" },
   { title: "Dashboards for your team", proof: "Relay", Icon: LayoutDashboard, tint: "#4f46e5" },
   { title: "Online stores and delivery apps", proof: "MarketFlow", Icon: ShoppingBag, tint: "#1f7a4d" },
 ];

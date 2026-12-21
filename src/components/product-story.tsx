@@ -44,7 +44,7 @@ export function ProductStory({ story, index }: { story: Story; index: number }) 
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         className="cut relative grid h-full origin-top grid-cols-1 gap-8 p-6 text-white md:p-10 lg:grid-cols-12"
       >
-        <motion.div style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-[2] bg-night" aria-hidden="true" />
+        <motion.div style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit] bg-night" aria-hidden="true" />
         <div className="tab">
           <SiteLink className="go bg-ink text-white" href={`/work/${story.slug}`} aria-label={`Open the ${story.name} case study`}>
             <GoArrow />

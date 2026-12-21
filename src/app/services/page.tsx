@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const services = [
   { title: "AI agents and automation", tags: ["LLM agents", "workflows"], proof: { name: "Relay", href: "/work/relay", color: "#4f46e5" } },
-  { title: "Document AI and search", tags: ["OCR", "cited answers"], proof: { name: "LedgerLens", href: "/work/ledgerlens", color: "#0b6e66" } },
+  { title: "Document AI and search", tags: ["OCR", "cited answers"], proof: { name: "LedgerLens", href: "/work/ledgerlens", color: "#047857" } },
   { title: "CRMs and internal tools", tags: ["dashboards", "roles"], proof: { name: "Relay", href: "/work/relay", color: "#4f46e5" } },
   { title: "Commerce and mobile apps", tags: ["storefronts", "live tracking"], proof: { name: "MarketFlow", href: "/work/marketflow", color: "#1f7a4d" } },
 ];

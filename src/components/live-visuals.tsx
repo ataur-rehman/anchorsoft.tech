@@ -136,7 +136,7 @@ export function LedgerLive({ step: forced }: { step?: number }) {
         {step < 5 && (
           <motion.div
             className="pointer-events-none absolute inset-x-0 h-8 bg-gradient-to-b from-transparent to-teal/25"
-            style={{ borderBottom: "2px solid #0f8f84" }}
+            style={{ borderBottom: "2px solid #10b981" }}
             initial={{ top: "-15%" }}
             animate={{ top: "95%" }}
             transition={{ duration: 4.4, ease: "linear", repeat: Infinity, repeatDelay: 2.2 }}

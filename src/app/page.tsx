@@ -59,8 +59,7 @@ export default function Home() {
       </div>
 
       <section className="pt-16 md:pt-24">
-        <VelocityBand words={["Answer leads", "Read invoices", "Deliver orders"]} />
-        <VelocityBand words={["Book meetings", "Cite sources", "Track riders"]} direction={-1} outline />
+        <VelocityBand words={["Answer leads", "Read invoices", "Deliver orders", "Book meetings", "Track riders"]} />
       </section>
 
       <section id="work" className="px-5 py-20 md:px-8 md:py-28">

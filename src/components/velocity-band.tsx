@@ -16,7 +16,7 @@ export function VelocityBand({ words, direction = 1, outline = false }: { words:
   const x = useTransform(base, (v) => `${wrap(-50, 0, v)}%`);
 
   useAnimationFrame((_, delta) => {
-    let move = dir.current * 2.2 * (delta / 1000);
+    let move = dir.current * 1.6 * (delta / 1000);
     const f = factor.get();
     if (f < 0) dir.current = -direction as 1 | -1;
     else if (f > 0) dir.current = direction;
@@ -35,7 +35,7 @@ export function VelocityBand({ words, direction = 1, outline = false }: { words:
     <div className="overflow-hidden py-2" aria-hidden="true">
       <motion.div
         style={{ x, WebkitTextStroke: outline ? "1.5px #111214" : undefined }}
-        className={`flex w-max text-[64px] leading-none font-medium tracking-[-0.04em] whitespace-nowrap md:text-[128px] ${outline ? "text-transparent" : "text-ink"}`}
+        className={`flex w-max text-[40px] leading-[1.1] font-medium tracking-[-0.035em] whitespace-nowrap md:text-[72px] ${outline ? "text-transparent" : "text-ink"}`}
       >
         {row}
         {row}

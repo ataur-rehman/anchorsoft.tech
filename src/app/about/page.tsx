@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const values = [
   { title: "Show, then tell", body: "Every claim links to something you can click.", color: "#ff5a36" },
   { title: "Small and senior", body: "The people building it are on your calls.", color: "#4f46e5" },
-  { title: "Boring where it matters", body: "Typed code, tests and logs that outlast launch.", color: "#0f8f84" },
+  { title: "Boring where it matters", body: "Typed code, tests and logs that outlast launch.", color: "#10b981" },
   { title: "Honest numbers", body: "Real test results, even the imperfect ones.", color: "#1f7a4d" },
 ];
 
