@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { CircleCheck } from "lucide-react";
+import { CircleAlert, CircleCheck } from "lucide-react";
 import { useState } from "react";
 import { site } from "@/lib/site";
 import { Button } from "./ui/button";
@@ -12,20 +12,54 @@ import { ToggleGroup, ToggleGroupItem } from "./ui/toggle-group";
 const needs = ["AI agent or automation", "Document AI", "CRM or internal tool", "Commerce or mobile", "Not sure yet"];
 
 /**
- * Project enquiry form. It does not send anywhere yet: connect `submit` to
- * an email service or API route before launch.
+ * Public Web3Forms access key. It is safe to ship: it only lets the form
+ * deliver to the inbox it was created for, and that address never appears
+ * in this code or in the page. Set NEXT_PUBLIC_WEB3FORMS_KEY in Vercel.
  */
+const formKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
+
+type Status = "idle" | "sending" | "sent" | "error" | "offline";
+
+/** Project enquiry form. Enquiries go by email through Web3Forms. */
 export function ContactForm() {
   const [need, setNeed] = useState<string[]>(["AI agent or automation"]);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget));
-    // TODO: send { ...data, need } to the real endpoint.
-    void data;
-    setSent(true);
-    e.currentTarget.reset();
+    const form = e.currentTarget;
+    if (!formKey) {
+      setStatus("offline");
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (data.botcheck) return;
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: formKey,
+          subject: `New enquiry from ${data.name || "the website"}`,
+          from_name: "anchorsoft.tech",
+          replyto: data.email,
+          name: data.name,
+          email: data.email,
+          company: data.company || "-",
+          budget: data.budget || "-",
+          needs: need.join(", ") || "-",
+          message: data.message || "-",
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { success?: boolean };
+      if (!res.ok || !json.success) throw new Error("not sent");
+      setStatus("sent");
+      form.reset();
+      setNeed(["AI agent or automation"]);
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -62,11 +96,15 @@ export function ContactForm() {
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <span id="form-note" className="text-sm text-graphite">We never share your details.</span>
-        <Button type="submit" variant="ink" size="lg">Send project details</Button>
+        <Button type="submit" variant="ink" size="lg" disabled={status === "sending"}>
+          {status === "sending" ? "Sending…" : "Send project details"}
+        </Button>
       </div>
 
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+
       <AnimatePresence>
-        {sent && (
+        {(status === "sent" || status === "error" || status === "offline") && (
           <motion.p
             role="status"
             initial={{ opacity: 0, y: 6 }}
@@ -75,16 +113,17 @@ export function ContactForm() {
             transition={{ duration: 0.2 }}
             className="m-0 flex items-start gap-2.5 rounded-2xl bg-white p-4 text-[15px]"
           >
-            <CircleCheck size={20} className="mt-px flex-none text-market" aria-hidden="true" />
+            {status === "sent" ? (
+              <CircleCheck size={20} className="mt-px flex-none text-market" aria-hidden="true" />
+            ) : (
+              <CircleAlert size={20} className="mt-px flex-none text-coral" aria-hidden="true" />
+            )}
             <span>
-              {site.contact.email ? (
-                <>
-                  Thanks. This form is not connected yet, so nothing was sent. Please email{" "}
-                  <b className="font-mono font-medium">{site.contact.email}</b>.
-                </>
-              ) : (
-                "Thanks. This form goes live with our launch, so nothing was sent yet."
-              )}
+              {status === "sent"
+                ? "Thanks, your message reached us. An engineer will reply within one working day."
+                : status === "error"
+                  ? "Sorry, your message didn't go through. Please try again in a minute."
+                  : "Sorry, the form can't take messages right now, so nothing was sent. Please try again later."}
             </span>
           </motion.p>
         )}
