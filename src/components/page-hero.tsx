@@ -12,7 +12,7 @@ export function PageHero({ eyebrow, title, aside, accent }: { eyebrow: string; t
     <div className="relative overflow-hidden bg-night px-5 pt-5 pb-20 text-white md:px-8 md:pb-28">
       <svg
         viewBox="0 0 400 400"
-        className="pointer-events-none absolute -right-24 -bottom-40 size-[520px] md:-right-10 md:-bottom-56 md:size-[720px]"
+        className="pointer-events-none absolute -right-16 -bottom-10 size-[260px] opacity-70 md:-right-10 md:-bottom-56 md:size-[720px] md:opacity-100"
         aria-hidden="true"
       >
         <motion.path

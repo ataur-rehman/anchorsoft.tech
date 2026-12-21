@@ -81,7 +81,7 @@ export default async function CaseStudy({ params }: Props) {
               </div>
               <div className="mb-5 flex items-center gap-3 pr-[72px] font-mono text-sm text-white/70">
                 <span className="size-2 rounded-full bg-coral" />
-                live loop · {p.audience}
+                live loop<span className="hidden sm:inline"> · {p.audience}</span>
               </div>
               <div className="h-[320px] md:h-[400px]">
                 <LiveVisual slug={p.slug} dark />

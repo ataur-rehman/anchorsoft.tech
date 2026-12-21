@@ -34,23 +34,23 @@ export function RelayLive({ dark = false }: { dark?: boolean }) {
       <LayoutGroup>
         <div className="grid flex-1 grid-cols-4 gap-2">
           {relayCols.map((c, i) => (
-            <div key={c} className={cn("flex flex-col gap-1.5 rounded-xl p-2", dark ? "bg-white/10" : "bg-sand")}>
-              <span className={cn("text-xs md:text-sm", dark ? "text-white/70" : "text-graphite")}>{c}</span>
+            <div key={c} className={cn("flex min-w-0 flex-col gap-1.5 rounded-xl p-1.5 sm:p-2", dark ? "bg-white/10" : "bg-sand")}>
+              <span className={cn("truncate text-[11px] sm:text-xs md:text-sm", dark ? "text-white/70" : "text-graphite")}>{c}</span>
               {i === 0 && <Ghost dark={dark} />}
               {i === 1 && <Ghost dark={dark} />}
               {col === i && (
                 <motion.div
                   layoutId="relay-lead"
                   transition={{ type: "spring", stiffness: 260, damping: 26 }}
-                  className="rounded-lg bg-white p-2 text-xs md:text-sm text-ink shadow-[0_0_0_2px_#4f46e5,0_10px_20px_-10px_rgba(79,70,229,.7)]"
+                  className="min-w-0 rounded-lg bg-white p-2 text-xs md:text-sm text-ink shadow-[0_0_0_2px_#4f46e5,0_10px_20px_-10px_rgba(79,70,229,.7)]"
                 >
-                  <b className="font-semibold">Cedar Realty</b>
+                  <b className="block truncate font-semibold">Cedar Realty</b>
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={step}
                       initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="block font-mono text-relay"
+                      className="block truncate font-mono text-relay"
                     >
                       {step === 0 ? "new inquiry" : step === 1 ? `score ${score}` : step === 2 ? "reply approved" : "Tue 10:00"}
                     </motion.span>
