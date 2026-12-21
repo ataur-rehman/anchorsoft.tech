@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# anchorsoft.tech
 
-## Getting Started
+Website for AnchorSoft Systems. Next.js (App Router, static export), Tailwind CSS v4,
+shadcn/ui-style components (Radix), Motion, Lenis, Lucide and GSAP.
 
-First, run the development server:
+## Run
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+    npm install
+    npm run dev      # http://localhost:3000
+    npm run build    # static site in out/
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/lib/site.ts`: contact details, social links, our overlap hours. Every `[BRACKETED]` value is a placeholder.
+- `src/lib/products.ts`: all case study content for Relay, LedgerLens and MarketFlow.
+- `src/app/`: pages (home, `work/[slug]`, services, about, contact).
+- `src/components/`: shared pieces. `.cut` / `.tab` in `globals.css` is the notched card.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Motion budget
 
-## Learn More
+- Motion: short reveals (under 300ms), menu and form states.
+- GSAP, two moments only: the hero lead being qualified (`hero-board.tsx`) and the
+  "How it is built" flow lighting up on scroll (`arch-flow.tsx`).
+- Lenis smooth scroll. Everything is off under prefers-reduced-motion.
 
-To learn more about Next.js, take a look at the following resources:
+## Before launch
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Replace placeholders: contact email, phone, working hours, budget ranges, prices, timelines, origin story, social links.
+- Connect the contact form (`src/components/contact-form.tsx`, `submit`).
+- Swap the "Screenshot" slots and "pending" test labels once each demo passes its gate.

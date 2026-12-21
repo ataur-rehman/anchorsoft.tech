@@ -1,26 +1,143 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), Inter, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  /* Brand: night ink, warm white and one coral point */
+  --color-night: #0f1012;
+  --color-ink: #111214;
+  --color-paper: #f7f7f4;
+  --color-coral: #ff5a36;
+  --color-coral-soft: #ff8a6e;
+  --color-rust: #b23214;
+  --color-graphite: #5b5d63;
+  --color-body: #3d3f45;
+  --color-muted: #a6a8ae;
+  --color-mist: #b4b6bb;
+  --color-cloud: #d8d9db;
+  --color-line: #e3e3de;
+  --color-sand: #ecebe6;
+  --color-stone: #d9d8d2;
+  --color-char: #1b1c20;
+  --color-edge: #3a3b40;
+  --color-rim: #2e3035;
+  --color-pending: #8a5a00;
+  --color-pending-soft: #fbf0d9;
+
+  /* Product accents */
+  --color-relay: #4f46e5;
+  --color-relay-soft: #e8e7fc;
+  --color-ledger: #1b2a4a;
+  --color-ledger-soft: #e3eef0;
+  --color-teal: #0f8f84;
+  --color-teal-ink: #0b6e66;
+  --color-teal-glow: #6fe0d4;
+  --color-market: #1f7a4d;
+  --color-market-soft: #e4efe8;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--color-paper);
+  scroll-padding-top: 24px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-coral);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/*
+ * The cutout card: one 24px radius, with the top-right corner cut away into
+ * a notch that holds the card's action. --s is the colour of the surface the
+ * card sits on, so the notch and its two curved shoulders blend into it.
+ */
+.cut {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px 0 24px 24px;
+}
+.tab {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 68px;
+  height: 68px;
+  background: var(--s);
+  border-bottom-left-radius: 24px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 8px 8px 0;
+  box-sizing: border-box;
+  z-index: 1;
+}
+.tab::before,
+.tab::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle at 0 100%, transparent 23.5px, var(--s) 24px);
+}
+.tab::before {
+  top: 0;
+  right: 100%;
+}
+.tab::after {
+  top: 100%;
+  right: 0;
+}
+.go {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  transition: transform 0.18s var(--ease-out-soft);
+}
+.go:hover,
+a:hover > .tab .go,
+a:hover .go {
+  transform: translate(2px, -2px);
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
