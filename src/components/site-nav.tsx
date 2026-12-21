@@ -37,14 +37,14 @@ export function SiteNav() {
 
       <nav
         aria-label="Main"
-        className="pointer-events-auto absolute top-[calc(var(--gut)+8px)] left-[212px] hidden h-[52px] items-center gap-1 rounded-full bg-white/[0.88] px-2 text-[15px] text-ink shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] ring-1 ring-black/5 backdrop-blur-2xl backdrop-saturate-150 md:flex"
+        className="pointer-events-auto absolute top-[16px] left-[236px] hidden h-[52px] items-center gap-1 rounded-full bg-white/[0.88] px-2 text-[15px] text-ink shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] ring-1 ring-black/5 backdrop-blur-2xl backdrop-saturate-150 md:flex"
       >
         {nav.map((item) => (
           <SiteLink
             key={item.href}
             href={item.href}
             className={cn(
-              "rounded-full px-4 py-2 no-underline transition-colors duration-150",
+              "rounded-full px-3 py-2 no-underline transition-colors duration-150 lg:px-4",
               isOn(item.href) ? "bg-ink text-white" : "hover:bg-black/5",
             )}
           >
@@ -53,7 +53,7 @@ export function SiteNav() {
         ))}
       </nav>
 
-      <div className="pointer-events-auto absolute top-[calc(var(--gut)+2px)] right-[calc(var(--gut)+8px)] flex items-center gap-2 md:top-[calc(var(--gut)+8px)]">
+      <div className="pointer-events-auto absolute top-[10px] right-[calc(var(--gut)+8px)] flex items-center gap-2 md:top-[16px]">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}

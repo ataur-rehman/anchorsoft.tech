@@ -12,7 +12,7 @@ export function SiteFooter() {
             <p className="m-0 max-w-[22em] text-[22px] leading-[1.2] tracking-[-0.01em] md:text-[28px]">
               AnchorSoft Systems builds AI software for businesses in the US, Canada, the UK and the Gulf, from Pakistan.
             </p>
-            <SiteLink href="/contact" className="group inline-flex items-center gap-3 rounded-full bg-white/10 py-1.5 pr-1.5 pl-5 text-[15px] text-white no-underline transition-colors hover:bg-white/15">
+            <SiteLink href="/contact#form" className="group inline-flex items-center gap-3 rounded-full bg-white/10 py-1.5 pr-1.5 pl-5 text-[15px] text-white no-underline transition-colors hover:bg-white/15">
               Start a project
               <span className="grid size-10 place-items-center rounded-full bg-coral text-ink transition-transform duration-300 group-hover:-rotate-45">→</span>
             </SiteLink>

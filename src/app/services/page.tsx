@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 };
 
 const services: ServicePanel[] = [
-  { title: "AI agents and automation", line: "Assistants that answer, sort and follow up, with a person approving each step.", tags: ["LLM agents", "workflows", "approvals"], proof: { name: "Relay", href: "/work/relay" }, bg: "#c9c6f6", fg: "#1e1a6b", sub: "#4f46e5", a: "#a5a1ff", b: "#1e1a7a" },
-  { title: "Document AI and search", line: "Read invoices and files, check the numbers, and answer with the page they came from.", tags: ["OCR", "review queue", "cited answers"], proof: { name: "LedgerLens", href: "/work/ledgerlens" }, bg: "#bfeedd", fg: "#053b2c", sub: "#047857", a: "#34d399", b: "#03140e" },
-  { title: "CRMs and internal tools", line: "Dashboards and back-office tools your team opens every morning.", tags: ["dashboards", "roles", "audit log"], proof: { name: "Relay", href: "/work/relay" }, bg: "#f6c7ae", fg: "#4a1406", sub: "#c2522d", a: "#ffc2a3", b: "#4a1406" },
-  { title: "Commerce and mobile apps", line: "Storefronts, admin and rider apps on one system, updated live.", tags: ["storefronts", "stock", "live tracking"], proof: { name: "MarketFlow", href: "/work/marketflow" }, bg: "#dfe8a6", fg: "#2a3209", sub: "#5e6b1f", a: "#e6f08a", b: "#20260a" },
+  { title: "AI agents and automation", line: "Assistants that answer, sort and follow up, with a person approving each step.", tags: ["LLM agents", "workflows", "approvals"], proof: { name: "Relay", href: "/work/relay" }, bg: "#c9c6f6", fg: "#1e1a6b", sub: "#4f46e5", a: "#a5a1ff", b: "#1e1a7a", art: "rings", hue: [248, 265] },
+  { title: "Document AI and search", line: "Read invoices and files, check the numbers, and answer with the page they came from.", tags: ["OCR", "review queue", "cited answers"], proof: { name: "LedgerLens", href: "/work/ledgerlens" }, bg: "#bfeedd", fg: "#053b2c", sub: "#047857", a: "#34d399", b: "#03140e", art: "streams", hue: [150, 170] },
+  { title: "CRMs and internal tools", line: "Dashboards and back-office tools your team opens every morning.", tags: ["dashboards", "roles", "audit log"], proof: { name: "Relay", href: "/work/relay" }, bg: "#f6c7ae", fg: "#4a1406", sub: "#c2522d", a: "#ffc2a3", b: "#4a1406", art: "gauges", hue: [12, 30] },
+  { title: "Commerce and mobile apps", line: "Storefronts, admin and rider apps on one system, updated live.", tags: ["storefronts", "stock", "live tracking"], proof: { name: "MarketFlow", href: "/work/marketflow" }, bg: "#dfe8a6", fg: "#2a3209", sub: "#5e6b1f", a: "#e6f08a", b: "#20260a", art: "orbits", hue: [66, 80] },
 ];
 
 const plans = [

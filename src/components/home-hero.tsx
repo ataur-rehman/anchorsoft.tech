@@ -116,17 +116,17 @@ export function HomeHero() {
             <AnimatePresence mode="wait">
               <motion.span
                 key={f}
-                className="flex flex-col items-center gap-1 px-6 text-center"
+                className="flex flex-col items-center gap-1.5 px-6 pb-5 text-center"
                 initial={{ y: 18, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: -18, opacity: 0 }}
                 transition={{ duration: 0.35 }}
               >
-                <span className="text-[44px] leading-none font-semibold tracking-[-0.04em] md:text-[64px]">{facts[f].big}</span>
+                <span className={`leading-none font-semibold whitespace-nowrap tracking-[-0.04em] ${facts[f].big.length > 2 ? "text-[34px] md:text-[48px]" : "text-[44px] md:text-[64px]"}`}>{facts[f].big}</span>
                 <span className="max-w-[10em] text-[13px] leading-tight md:text-[15px]">{facts[f].small}</span>
               </motion.span>
             </AnimatePresence>
-            <span className="absolute bottom-[14%] flex gap-1.5">
+            <span className="absolute bottom-[10%] flex gap-1.5">
               {facts.map((_, i) => (
                 <span key={i} className={`size-1.5 rounded-full transition-colors ${i === f ? "bg-ink" : "bg-ink/25"}`} />
               ))}

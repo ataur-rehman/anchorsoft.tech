@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/cta-band";
 import { FrameHero } from "@/components/frame-hero";
 import { palettes } from "@/lib/palettes";
+import { LineArt, type LineArtMode } from "@/components/line-art";
 import { Reveal } from "@/components/reveal";
 import { ScrollText } from "@/components/scroll-text";
 import { SiteFooter } from "@/components/site-footer";
@@ -12,11 +13,11 @@ export const metadata: Metadata = {
   description: "A senior software team in Pakistan, building for clients in North America, the UK and the Gulf.",
 };
 
-const values = [
-  { title: "Show, then tell", body: "Every claim links to something you can click.", bg: "#f6c7ae", fg: "#4a1406", a: "#ffc2a3", b: "#4a1406" },
-  { title: "Small and senior", body: "The people building it are on your calls.", bg: "#c9c6f6", fg: "#1e1a6b", a: "#a5a1ff", b: "#1e1a7a" },
-  { title: "Boring where it matters", body: "Typed code, tests and logs that outlast launch.", bg: "#bfeedd", fg: "#053b2c", a: "#34d399", b: "#03140e" },
-  { title: "Honest numbers", body: "Real test results, even the imperfect ones.", bg: "#dfe8a6", fg: "#2a3209", a: "#e6f08a", b: "#20260a" },
+const values: { title: string; body: string; bg: string; fg: string; b: string; art: LineArtMode; hue: [number, number] }[] = [
+  { title: "Show, then tell", body: "Every claim links to something you can click.", bg: "#f6c7ae", fg: "#4a1406", b: "#4a1406", art: "bloom", hue: [12, 30] },
+  { title: "Small and senior", body: "The people building it are on your calls.", bg: "#c9c6f6", fg: "#1e1a6b", b: "#1e1a7a", art: "knot", hue: [248, 265] },
+  { title: "Boring where it matters", body: "Typed code, tests and logs that outlast launch.", bg: "#bfeedd", fg: "#053b2c", b: "#03140e", art: "dots", hue: [150, 170] },
+  { title: "Honest numbers", body: "Real test results, even the imperfect ones.", bg: "#dfe8a6", fg: "#2a3209", b: "#20260a", art: "spiral", hue: [66, 80] },
 ];
 
 const facts = [
@@ -58,10 +59,12 @@ export default function AboutPage() {
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.05}>
-                <div className="group flex h-full min-h-[320px] flex-col justify-between gap-6 rounded-[26px] p-6" style={{ background: v.bg, color: v.fg }}>
-                  <b className="text-[24px] leading-tight font-semibold tracking-[-0.02em]">{v.title}</b>
-                  <span className="grid place-items-center">
-                    <span className="art-disc aspect-square w-[52%] rounded-full transition-transform duration-700 group-hover:scale-110" style={{ "--a": v.a, "--b": v.b, animationDelay: `${i * -5}s` } as React.CSSProperties} aria-hidden="true" />
+                <div className="group flex h-full flex-col gap-5 rounded-[26px] p-6" style={{ background: v.bg, color: v.fg }}>
+                  <b className="min-h-[2.5em] text-[24px] leading-tight font-semibold tracking-[-0.02em]">{v.title}</b>
+                  <span className="relative block aspect-[4/3] overflow-hidden rounded-[18px]" style={{ background: v.b }}>
+                    <span className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
+                      <LineArt mode={v.art} hue={v.hue} bg={v.b} />
+                    </span>
                   </span>
                   <p className="m-0 text-[16px] leading-[1.5] opacity-85">{v.body}</p>
                 </div>

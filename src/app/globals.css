@@ -217,28 +217,6 @@ html.lenis body {
 :root { --gut: 12px; }
 @media (min-width: 768px) { :root { --gut: 20px; } }
 
-/* A disc of moving art for colour cards: ridges that slowly turn. */
-.art-disc {
-  background:
-    radial-gradient(circle, var(--b) 0 9%, transparent 9.5%),
-    radial-gradient(circle, transparent 0 9%, var(--a) 9.5% 11%, transparent 11.5%),
-    repeating-conic-gradient(from 0deg, var(--a) 0deg 2deg, var(--b) 4deg 6deg, var(--a) 8deg),
-    var(--b);
-  -webkit-mask: radial-gradient(circle, #000 64%, transparent 65%);
-  mask: radial-gradient(circle, #000 64%, transparent 65%);
-  animation: disc-turn 24s linear infinite;
-  position: relative;
-}
-.art-disc::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.45), transparent 45%), radial-gradient(circle, transparent 30%, rgba(0, 0, 0, 0.55) 70%);
-}
-@keyframes disc-turn {
-  to { transform: rotate(360deg); }
-}
 
 /* A card that holds a corner notch squares off that corner: the notch covers
    it, and a rounded corner underneath would leave a faint ghost curve. */

@@ -3,18 +3,19 @@
 import { motion } from "motion/react";
 import { useState } from "react";
 import { useReducedMotion } from "@/lib/motion";
+import { LineArt, type LineArtMode } from "./line-art";
 import { NotchArrow } from "./notch-action";
 import { SiteLink } from "./site-link";
 
-const services = [
-  { title: "AI that answers your leads", proof: "Relay", bg: "#4f46e5", fg: "#ffffff", a: "#a5a1ff", b: "#1e1a7a" },
-  { title: "AI that reads your documents", proof: "LedgerLens", bg: "#0e5a43", fg: "#ffffff", a: "#34d399", b: "#03140e" },
-  { title: "Dashboards for your team", proof: "Relay", bg: "#c2522d", fg: "#ffffff", a: "#ffc2a3", b: "#4a1406" },
-  { title: "Online stores and delivery apps", proof: "MarketFlow", bg: "#6b7a2a", fg: "#ffffff", a: "#e6f08a", b: "#20260a" },
+const services: { title: string; proof: string; bg: string; fg: string; b: string; art: LineArtMode; hue: [number, number] }[] = [
+  { title: "AI that answers your leads", proof: "Relay", bg: "#4f46e5", fg: "#ffffff", b: "#1e1a7a", art: "rings", hue: [248, 265] },
+  { title: "AI that reads your documents", proof: "LedgerLens", bg: "#0e5a43", fg: "#ffffff", b: "#03140e", art: "streams", hue: [150, 170] },
+  { title: "Dashboards for your team", proof: "Relay", bg: "#c2522d", fg: "#ffffff", b: "#4a1406", art: "gauges", hue: [12, 30] },
+  { title: "Online stores and delivery apps", proof: "MarketFlow", bg: "#6b7a2a", fg: "#ffffff", b: "#20260a", art: "orbits", hue: [66, 80] },
 ];
 
 /**
- * Four flat colour cards. Each has a slowly turning disc of art in the
+ * Four flat colour cards. Each has a panel of moving line art in the
  * middle and a notched arrow in its bottom-right corner.
  */
 export function ServiceTiles() {
@@ -28,7 +29,7 @@ export function ServiceTiles() {
         setAt(Math.round((el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth)) * (services.length - 1)));
       }}
       className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
-      {services.map(({ title, proof, bg, fg, a, b }, i) => (
+      {services.map(({ title, proof, bg, fg, b, art, hue }, i) => (
         <motion.div
           key={title}
           className="w-[78%] shrink-0 snap-start md:w-auto"
@@ -43,11 +44,10 @@ export function ServiceTiles() {
             style={{ background: bg, color: fg }}
           >
             <span className="relative z-[1] max-w-[11em] text-[24px] leading-[1.05] font-semibold tracking-[-0.025em] md:text-[26px]">{title}</span>
-            <span className="absolute inset-x-0 top-[24%] bottom-[16%] grid place-items-center transition-transform duration-700 ease-out group-hover:scale-110">
-              <span
-                className="art-disc aspect-square h-full max-h-[78%] rounded-full"
-                style={{ "--a": a, "--b": b, animationDelay: `${i * -3}s` } as React.CSSProperties}
-              />
+            <span className="absolute inset-x-5 top-[30%] bottom-[22%] overflow-hidden rounded-[18px] md:inset-x-6" style={{ background: b }}>
+              <span className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105">
+                <LineArt mode={art} hue={hue} bg={b} />
+              </span>
             </span>
             <NotchArrow label={`See ${proof}`} bg="#f7f7f4" tone="light" />
           </SiteLink>
