@@ -42,7 +42,7 @@ export function ArchFlow({ parts }: { parts: { title: string; body: string }[] }
           )}
           <div
             data-box
-            className="flex flex-[1_1_160px] flex-col gap-1.5 rounded-[18px] border border-rim bg-char p-4"
+            className="flex flex-col md:flex-[1_1_160px] gap-1.5 rounded-[18px] border border-rim bg-char p-4"
           >
             <b className="font-semibold text-white">{p.title}</b>
             <span className="text-sm text-muted">{p.body}</span>

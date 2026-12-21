@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 };
 
 const values = [
-  { title: "Show, then tell", body: "Every claim links to something you can click.", color: "#ff5a36" },
-  { title: "Small and senior", body: "The people building it are on your calls.", color: "#4f46e5" },
-  { title: "Boring where it matters", body: "Typed code, tests and logs that outlast launch.", color: "#10b981" },
-  { title: "Honest numbers", body: "Real test results, even the imperfect ones.", color: "#1f7a4d" },
+  { title: "Show, then tell", body: "Every claim links to something you can click.", bg: "#f6c7ae", fg: "#4a1406", a: "#ffc2a3", b: "#4a1406" },
+  { title: "Small and senior", body: "The people building it are on your calls.", bg: "#c9c6f6", fg: "#1e1a6b", a: "#a5a1ff", b: "#1e1a7a" },
+  { title: "Boring where it matters", body: "Typed code, tests and logs that outlast launch.", bg: "#bfeedd", fg: "#053b2c", a: "#34d399", b: "#03140e" },
+  { title: "Honest numbers", body: "Real test results, even the imperfect ones.", bg: "#dfe8a6", fg: "#2a3209", a: "#e6f08a", b: "#20260a" },
 ];
 
 const facts = [
@@ -58,10 +58,12 @@ export default function AboutPage() {
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.05}>
-                <div className="group flex h-full flex-col gap-2.5 rounded-3xl border border-line bg-white p-[26px] transition-colors duration-300 hover:border-ink">
-                  <span className="size-9 rounded-[10px_0_10px_10px] transition-transform duration-500 group-hover:rotate-[270deg]" style={{ background: v.color }} aria-hidden="true" />
-                  <b className="text-xl font-semibold">{v.title}</b>
-                  <p className="m-0 text-[15px] leading-[1.55] text-graphite">{v.body}</p>
+                <div className="group flex h-full min-h-[320px] flex-col justify-between gap-6 rounded-[26px] p-6" style={{ background: v.bg, color: v.fg }}>
+                  <b className="text-[24px] leading-tight font-semibold tracking-[-0.02em]">{v.title}</b>
+                  <span className="grid place-items-center">
+                    <span className="art-disc aspect-square w-[52%] rounded-full transition-transform duration-700 group-hover:scale-110" style={{ "--a": v.a, "--b": v.b, animationDelay: `${i * -5}s` } as React.CSSProperties} aria-hidden="true" />
+                  </span>
+                  <p className="m-0 text-[16px] leading-[1.5] opacity-85">{v.body}</p>
                 </div>
               </Reveal>
             ))}
@@ -71,7 +73,7 @@ export default function AboutPage() {
 
       <section className="px-5 py-12 md:px-8">
         <Reveal>
-          <div className="mx-auto flex max-w-[1240px] flex-col gap-8 rounded-[28px] bg-night p-7 text-white md:p-12">
+          <div className="mx-auto flex max-w-[1240px] flex-col gap-8 rounded-[28px] bg-[#232427] p-7 text-white md:rounded-[36px] md:p-12">
             <h2 className="m-0 text-[32px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[48px]">
               When we are online.
             </h2>

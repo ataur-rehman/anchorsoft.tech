@@ -28,7 +28,7 @@ export function CtaBand({
             <br />
             {second}
           </h2>
-          <span className="max-w-[60%] font-mono text-xs opacity-75 md:text-sm">Reply in one working day · {overlapNote}</span>
+          <span className="hidden max-w-[60%] font-mono text-xs opacity-75 md:block md:text-sm">Reply in one working day · {overlapNote}</span>
           <NotchArrow label="Book a call" />
         </SiteLink>
       </Reveal>

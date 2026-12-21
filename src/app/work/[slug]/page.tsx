@@ -114,7 +114,7 @@ export default async function CaseStudy({ params }: Props) {
 
       {/* The journey */}
       <section className="px-[var(--gut)]">
-        <div className="rounded-[28px] bg-night px-5 py-20 text-white md:rounded-[36px] md:px-8 md:py-28">
+        <div className="rounded-[28px] bg-[#232427] px-5 py-20 text-white md:rounded-[36px] md:px-8 md:py-28">
         <div className="mx-auto max-w-[1240px]">
           <SplitHeadline as="h2" text="One job, start to finish." className={`mb-4 ${h2}`} />
           <p className="m-0 mb-14 text-lg text-mist">The full journey the demo walks through, in 90 seconds.</p>
@@ -128,7 +128,7 @@ export default async function CaseStudy({ params }: Props) {
         <div className="mx-auto max-w-[1240px]">
           <SplitHeadline as="h2" text="How it is built." className={`mb-3 ${h2}`} />
           <p className="m-0 mb-10 font-mono text-sm text-graphite">{p.stack}</p>
-          <div className="rounded-[28px] bg-night p-6 text-white md:p-10">
+          <div className="rounded-[28px] bg-[#1a1b1e] p-6 text-white md:p-10">
             <ArchFlow parts={p.architecture} />
           </div>
           <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-12">

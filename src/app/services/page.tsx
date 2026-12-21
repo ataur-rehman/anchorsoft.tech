@@ -1,31 +1,29 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
 import { CtaBand } from "@/components/cta-band";
 import { Faq } from "@/components/faq";
 import { FrameHero } from "@/components/frame-hero";
 import { palettes } from "@/lib/palettes";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteLink } from "@/components/site-link";
+import { ServicePanels, type ServicePanel } from "@/components/service-panels";
 import { SplitHeadline } from "@/components/split-headline";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Services",
   description: "AI agents, document AI, CRMs and internal tools, and commerce and mobile apps, each proven in a product you can open.",
 };
 
-const services = [
-  { title: "AI agents and automation", tags: ["LLM agents", "workflows"], proof: { name: "Relay", href: "/work/relay", color: "#4f46e5" } },
-  { title: "Document AI and search", tags: ["OCR", "cited answers"], proof: { name: "LedgerLens", href: "/work/ledgerlens", color: "#047857" } },
-  { title: "CRMs and internal tools", tags: ["dashboards", "roles"], proof: { name: "Relay", href: "/work/relay", color: "#4f46e5" } },
-  { title: "Commerce and mobile apps", tags: ["storefronts", "live tracking"], proof: { name: "MarketFlow", href: "/work/marketflow", color: "#1f7a4d" } },
+const services: ServicePanel[] = [
+  { title: "AI agents and automation", line: "Assistants that answer, sort and follow up, with a person approving each step.", tags: ["LLM agents", "workflows", "approvals"], proof: { name: "Relay", href: "/work/relay" }, bg: "#c9c6f6", fg: "#1e1a6b", sub: "#4f46e5", a: "#a5a1ff", b: "#1e1a7a" },
+  { title: "Document AI and search", line: "Read invoices and files, check the numbers, and answer with the page they came from.", tags: ["OCR", "review queue", "cited answers"], proof: { name: "LedgerLens", href: "/work/ledgerlens" }, bg: "#bfeedd", fg: "#053b2c", sub: "#047857", a: "#34d399", b: "#03140e" },
+  { title: "CRMs and internal tools", line: "Dashboards and back-office tools your team opens every morning.", tags: ["dashboards", "roles", "audit log"], proof: { name: "Relay", href: "/work/relay" }, bg: "#f6c7ae", fg: "#4a1406", sub: "#c2522d", a: "#ffc2a3", b: "#4a1406" },
+  { title: "Commerce and mobile apps", line: "Storefronts, admin and rider apps on one system, updated live.", tags: ["storefronts", "stock", "live tracking"], proof: { name: "MarketFlow", href: "/work/marketflow" }, bg: "#dfe8a6", fg: "#2a3209", sub: "#5e6b1f", a: "#e6f08a", b: "#20260a" },
 ];
 
 const plans = [
-  { name: "Prototype sprint", time: "2 weeks", body: "Your riskiest feature, working, plus a build plan." },
-  { name: "Fixed-scope build", time: "6 to 12 weeks", body: "One complete journey shipped, with agreed tests.", featured: true },
-  { name: "Product team", time: "Monthly", body: "A senior team on your roadmap, demo every week." },
+  { name: "Prototype sprint", time: "2 weeks", body: "Your riskiest feature, working, plus a build plan.", bg: "#ecebe1", fg: "#111214" },
+  { name: "Fixed-scope build", time: "6 to 12 weeks", body: "One complete journey shipped, with agreed tests.", featured: true, bg: "#ff5a36", fg: "#111214" },
+  { name: "Product team", time: "Monthly", body: "A senior team on your roadmap, demo every week.", bg: "#13372b", fg: "#ffffff" },
 ];
 
 const faqs: [string, string][] = [
@@ -51,35 +49,8 @@ export default function ServicesPage() {
         ]}
       />
 
-      <section id="list" className="scroll-mt-24 px-5 pt-20 pb-12 md:px-8 md:pt-24">
-        <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-4 md:grid-cols-2">
-          {services.map((s, i) => (
-            <Reveal key={s.title} delay={(i % 2) * 0.06}>
-              <SiteLink
-                href={s.proof.href}
-                className="group relative flex h-full min-h-[260px] flex-col justify-between gap-10 overflow-hidden rounded-3xl bg-white p-7 no-underline ring-1 ring-line transition-shadow duration-300 hover:ring-ink md:p-9"
-              >
-                <span
-                  className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
-                  style={{ background: s.proof.color }}
-                  aria-hidden="true"
-                />
-                <div className="flex items-start justify-between gap-6">
-                  <span className="font-mono text-sm text-graphite">0{i + 1}</span>
-                  <span className="grid size-12 place-items-center rounded-full bg-ink text-white transition-transform duration-300 group-hover:-rotate-45">
-                    <ArrowRight size={20} aria-hidden="true" />
-                  </span>
-                </div>
-                <div className="flex flex-col gap-3">
-                  <h3 className="m-0 text-[30px] leading-[1.05] font-medium tracking-[-0.025em] md:text-[38px]">{s.title}</h3>
-                  <span className="font-mono text-sm text-graphite">
-                    {s.tags.join(" · ")} · <span style={{ color: s.proof.color }}>see {s.proof.name}</span>
-                  </span>
-                </div>
-              </SiteLink>
-            </Reveal>
-          ))}
-        </div>
+      <section id="list" className="scroll-mt-24 px-[var(--gut)] pt-16 pb-12 md:pt-24">
+        <ServicePanels items={services} />
       </section>
 
       <section className="px-5 py-12 md:px-8">
@@ -90,20 +61,17 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {plans.map((pl, i) => (
               <Reveal key={pl.name} delay={i * 0.05}>
-                <div
-                  className={cn(
-                    "flex h-full flex-col gap-3 rounded-3xl border p-7 transition-transform duration-300 hover:-translate-y-1",
-                    pl.featured ? "border-night bg-night text-white" : "border-line bg-white text-ink",
-                  )}
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <b className="text-[22px] font-semibold">{pl.name}</b>
+                <div className="flex h-full min-h-[240px] flex-col justify-between gap-8 rounded-[26px] p-6 md:p-7" style={{ background: pl.bg, color: pl.fg }}>
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="rounded-full border border-current px-3 py-1 font-mono text-sm whitespace-nowrap">{pl.time}</span>
                     {pl.featured && (
-                      <span className="rounded-full bg-coral px-2.5 py-1 text-[13px] font-semibold text-ink">Most common</span>
+                      <span className="rounded-full bg-ink px-3 py-1 text-[13px] font-semibold whitespace-nowrap text-white">Most common</span>
                     )}
                   </div>
-                  <span className={cn("font-mono text-sm", pl.featured ? "text-coral-soft" : "text-rust")}>{pl.time}</span>
-                  <p className={cn("m-0 text-base leading-[1.55]", pl.featured ? "text-mist" : "text-graphite")}>{pl.body}</p>
+                  <div className="flex flex-col gap-2">
+                    <b className="text-[26px] leading-tight font-semibold tracking-[-0.02em]">{pl.name}</b>
+                    <p className="m-0 text-base leading-[1.5] opacity-85">{pl.body}</p>
+                  </div>
                 </div>
               </Reveal>
             ))}

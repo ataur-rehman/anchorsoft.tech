@@ -33,11 +33,11 @@ function Chip({ children, tone = "light" }: { children: ReactNode; tone?: "light
 /* ---------------------------------------------------------------- Relay */
 
 function RelayReply() {
-  const { ref, step } = useLoop(3, 1600);
+  const { ref, step } = useLoop(3, 1600, 2);
   return (
     <Frame loopRef={ref}>
       <div className={`${card} flex items-center justify-between gap-2 px-3 py-2`}>
-        <span className="truncate">New inquiry · Cedar Realty</span>
+        <span className="min-w-0 leading-tight">New inquiry · Cedar Realty</span>
         <Chip>11:42 pm</Chip>
       </div>
       <motion.div
@@ -62,7 +62,7 @@ const leads = [
 ];
 
 function RelayScore() {
-  const { ref, step } = useLoop(2, 2400);
+  const { ref, step } = useLoop(2, 2400, 1);
   const order = step === 0 ? [2, 0, 1] : [0, 1, 2];
   return (
     <Frame loopRef={ref}>
@@ -91,7 +91,7 @@ function RelayScore() {
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 
 function RelayBook() {
-  const { ref, step } = useLoop(3, 1500);
+  const { ref, step } = useLoop(3, 1500, 2);
   return (
     <Frame loopRef={ref}>
       <div className="grid grid-cols-5 gap-1.5">
@@ -133,7 +133,7 @@ const fields = [
 ];
 
 function LedgerExtract() {
-  const { ref, step } = useLoop(5, 900);
+  const { ref, step } = useLoop(5, 900, 4);
   return (
     <Frame loopRef={ref}>
       <div className="flex items-stretch gap-3">
@@ -163,7 +163,7 @@ function LedgerExtract() {
 }
 
 function LedgerReview() {
-  const { ref, step } = useLoop(3, 1600);
+  const { ref, step } = useLoop(3, 1600, 2);
   const done = step === 2;
   return (
     <Frame loopRef={ref}>
@@ -190,7 +190,7 @@ function LedgerReview() {
 }
 
 function LedgerCite() {
-  const { ref, step } = useLoop(3, 1700);
+  const { ref, step } = useLoop(3, 1700, 2);
   return (
     <Frame loopRef={ref}>
       <div className="self-end rounded-xl bg-white/15 px-3 py-2">What did we pay Northwind in November?</div>
@@ -211,7 +211,7 @@ function LedgerCite() {
 /* ----------------------------------------------------------- MarketFlow */
 
 function MarketStock() {
-  const { ref, step } = useLoop(3, 1500);
+  const { ref, step } = useLoop(3, 1500, 2);
   const left = step === 0 ? 3 : 2;
   return (
     <Frame loopRef={ref}>
@@ -242,7 +242,7 @@ function MarketStock() {
 const stages = ["Shop", "Packing", "Rider"];
 
 function MarketDispatch() {
-  const { ref, step } = useLoop(3, 1300);
+  const { ref, step } = useLoop(3, 1300, 2);
   return (
     <Frame loopRef={ref}>
       <div className="grid grid-cols-3 gap-2">
@@ -263,7 +263,7 @@ function MarketDispatch() {
 }
 
 function MarketTrack() {
-  const { ref, step } = useLoop(4, 1200);
+  const { ref, step } = useLoop(4, 1200, 3);
   const eta = [8, 6, 4, 2][step];
   return (
     <Frame loopRef={ref}>

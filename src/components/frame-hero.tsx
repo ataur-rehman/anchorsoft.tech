@@ -45,16 +45,16 @@ export function FrameHero({
           <motion.div className="absolute inset-0" style={{ scale }}>
             <ArtCanvas palette={palette} seed={seed} />
           </motion.div>
-          <div className="absolute inset-0" style={{ background: "radial-gradient(55% 42% at 50% 50%, rgba(0,0,0,0.42), transparent 75%)" }} aria-hidden="true" />
+          <div className="absolute inset-0" style={{ background: "radial-gradient(60% 46% at 50% 50%, rgba(0,0,0,0.5), transparent 78%), linear-gradient(180deg, rgba(0,0,0,0.28), transparent 22%)" }} aria-hidden="true" />
         </div>
 
-        <nav aria-label="Breadcrumb" className="absolute top-5 left-5 z-[1] flex items-center gap-1 text-[17px] text-white md:top-7 md:left-8 md:text-xl">
+        <nav aria-label="Breadcrumb" className="absolute top-4 left-4 z-[1] flex items-center gap-1 rounded-full bg-black/30 py-1.5 pr-4 pl-2.5 text-[16px] text-white backdrop-blur-md md:top-6 md:left-7 md:text-lg">
           <ChevronLeft size={18} aria-hidden="true" className="opacity-70" />
           {crumbs.map((c, i) => (
             <span key={c.label} className="flex items-center gap-2">
               {i > 0 && <span className="opacity-60">/</span>}
               {c.href ? (
-                <SiteLink href={c.href} className="text-white no-underline hover:underline">
+                <SiteLink href={c.href} className="inline-block py-1.5 text-white no-underline hover:underline">
                   {c.label}
                 </SiteLink>
               ) : (
@@ -76,14 +76,14 @@ export function FrameHero({
           </div>
         </motion.div>
 
-        <div className="notch notch-bl flex w-[calc(100%-44px)] gap-2 pt-2.5 pr-2.5 md:w-auto md:gap-3 md:pt-3 md:pr-3">
-          {actions.map((a) => {
+        <div className="notch notch-bl flex w-[calc(100%-72px)] gap-2 pt-2.5 pr-2.5 md:w-auto md:gap-3 md:pt-3 md:pr-3">
+          {actions.map((a, n) => {
             const Icon = a.down ? ArrowDown : ArrowRight;
             return (
               <SiteLink
                 key={a.label}
                 href={a.href}
-                className="group flex h-[64px] min-w-0 flex-1 items-center justify-between gap-2 rounded-[20px] pr-2.5 pl-4 text-[15px] no-underline transition-transform duration-300 hover:-translate-y-0.5 md:h-[88px] md:min-w-[250px] md:rounded-[22px] md:pr-4 md:pl-6 md:text-[18px]"
+                className={cn("group flex h-[64px] min-w-0 flex-1 items-center justify-between gap-2 rounded-[20px] pr-2.5 pl-4 text-[15px] no-underline transition-transform duration-300 hover:-translate-y-0.5 md:h-[88px] md:min-w-[250px] md:rounded-[22px] md:pr-4 md:pl-6 md:text-[18px]", n > 0 && "max-md:hidden")}
                 style={{ background: a.bg, color: a.fg }}
               >
                 <span className="truncate">{a.label}</span>

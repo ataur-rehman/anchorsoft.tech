@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { useState } from "react";
 import { useReducedMotion } from "@/lib/motion";
 import { NotchArrow } from "./notch-action";
 import { SiteLink } from "./site-link";
@@ -18,8 +19,15 @@ const services = [
  */
 export function ServiceTiles() {
   const reduce = useReducedMotion();
+  const [at, setAt] = useState(0);
   return (
-    <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
+    <div>
+    <div
+      onScroll={(e) => {
+        const el = e.currentTarget;
+        setAt(Math.round((el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth)) * (services.length - 1)));
+      }}
+      className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
       {services.map(({ title, proof, bg, fg, a, b }, i) => (
         <motion.div
           key={title}
@@ -45,6 +53,12 @@ export function ServiceTiles() {
           </SiteLink>
         </motion.div>
       ))}
+    </div>
+    <div className="mt-4 flex justify-center gap-1.5 md:hidden" aria-hidden="true">
+      {services.map((sv, i) => (
+        <span key={sv.title} className="h-1.5 rounded-full transition-all duration-300" style={{ width: i === at ? 28 : 14, background: i === at ? "#111214" : "#d9d8d2" }} />
+      ))}
+    </div>
     </div>
   );
 }

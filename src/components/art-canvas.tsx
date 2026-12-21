@@ -78,7 +78,7 @@ export function ArtCanvas({ palette, seed = 1, className }: { palette: Palette; 
     palette.forEach((c, i) => gl.uniform3fv(u(`c${i}`), rgb(c)));
 
     // Draw at reduced resolution: the art is soft, and this keeps it light.
-    let scale = Math.min(window.devicePixelRatio || 1, 2) * 0.5;
+    let scale = Math.min(window.devicePixelRatio || 1, 2) * 0.75;
     // On slow machines, draw fewer pixels; if still slow, hold a still frame.
     let last = 0, slow = 0, frames = 0, still = false;
     const resize = () => {
@@ -118,8 +118,8 @@ export function ArtCanvas({ palette, seed = 1, className }: { palette: Palette; 
       if (last && now - last > 45) slow++;
       last = now;
       if (++frames === 40) {
-        if (slow > 20 && scale > 0.3) {
-          scale = 0.3;
+        if (slow > 20 && scale > 0.4) {
+          scale = Math.max(0.4, scale * 0.6);
           resize();
         } else if (slow > 20) still = true;
         frames = 0;

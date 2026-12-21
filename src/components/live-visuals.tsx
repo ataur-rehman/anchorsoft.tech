@@ -6,16 +6,17 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /** Advances a step counter while the element is on screen. */
-export function useLoop(steps: number, ms: number) {
+export function useLoop(steps: number, ms: number, start = 0) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "-10% 0px" });
   const reduce = useReducedMotion();
-  const [step, setStep] = useState(reduce ? steps - 1 : 0);
+  const [step, setStep] = useState(reduce ? steps - 1 : start);
   useEffect(() => {
     if (!inView || reduce) return;
-    const id = setInterval(() => setStep((s) => (s + 1) % steps), ms);
-    return () => clearInterval(id);
-  }, [inView, reduce, steps, ms]);
+    // the finished state holds twice as long, so it reads as the result
+    const id = setTimeout(() => setStep((s) => (s + 1) % steps), step === steps - 1 ? ms * 2 : ms);
+    return () => clearTimeout(id);
+  }, [inView, reduce, steps, ms, step]);
   return { ref, step };
 }
 
@@ -34,7 +35,7 @@ export function RelayLive({ dark = false, step: forced }: { dark?: boolean; step
   return (
     <div ref={ref} className="flex h-full flex-col gap-3">
       <LayoutGroup>
-        <div className="grid flex-1 grid-cols-4 gap-2">
+        <div className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-4">
           {relayCols.map((c, i) => (
             <div key={c} className={cn("flex min-w-0 flex-col gap-1.5 rounded-xl p-1.5 sm:p-2", dark ? "bg-white/10" : "bg-sand")}>
               <span className={cn("truncate text-[11px] sm:text-xs md:text-sm", dark ? "text-white/70" : "text-graphite")}>{c}</span>
@@ -144,16 +145,16 @@ export function LedgerLive({ step: forced }: { step?: number }) {
         )}
       </div>
       <div className="flex flex-col gap-1.5 rounded-xl bg-white/10 p-3 font-mono text-xs md:text-sm">
-        <span className="text-white/60">extracted</span>
+        <span className="text-white/80">extracted</span>
         {fields.map((f, i) => (
           <motion.div
             key={f.k}
             className="flex justify-between"
             initial={false}
-            animate={{ opacity: found > i ? 1 : 0.25, x: found > i ? 0 : -4 }}
+            animate={{ opacity: found > i ? 1 : 0.6, x: found > i ? 0 : -4 }}
             transition={{ duration: 0.35, ease }}
           >
-            <span className="text-white/70">{f.k}</span>
+            <span className="text-white/85">{f.k}</span>
             <span className="text-teal-glow">{found > i ? f.v : "…"}</span>
           </motion.div>
         ))}

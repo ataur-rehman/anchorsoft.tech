@@ -68,7 +68,7 @@ export function ScreenGallery({ screens, accent, url }: { screens: Screen[]; acc
           <span className="size-2.5 rounded-full bg-[#28c840]" />
           <span className="ml-3 truncate rounded-md bg-white px-3 py-1 font-mono text-xs text-graphite">{url}</span>
         </div>
-        <div className="relative aspect-[16/10] overflow-hidden bg-[#f8fafc]">
+        <div className="relative aspect-[4/3] overflow-hidden bg-[#f8fafc] md:aspect-[16/10]">
           <AnimatePresence initial={false} mode="popLayout">
             <motion.div
               key={s.label}
@@ -80,9 +80,9 @@ export function ScreenGallery({ screens, accent, url }: { screens: Screen[]; acc
             >
               {s.src ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={s.src} alt={`${s.label} screen`} className="size-full object-cover object-top" />
+                <img src={s.src} alt={`${s.label} screen`} className="size-full object-cover object-top max-md:absolute max-md:top-0 max-md:left-0 max-md:h-auto max-md:w-[170%] max-md:max-w-none" />
               ) : (
-                s.node
+                <div className="size-full max-md:absolute max-md:top-0 max-md:left-0 max-md:w-[170%]">{s.node}</div>
               )}
             </motion.div>
           </AnimatePresence>

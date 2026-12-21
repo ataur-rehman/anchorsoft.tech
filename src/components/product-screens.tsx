@@ -51,7 +51,9 @@ export function MarketStore() {
           <div className="grid flex-1 grid-cols-3 gap-5">
             {items.map(([n, p, c], i) => (
               <motion.div key={n} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }} className="flex flex-col gap-3 rounded-2xl border border-[#e6e8e3] p-4">
-                <div className="h-[120px] rounded-xl" style={{ background: c }} />
+                <div className="grid h-[120px] place-items-center rounded-xl" style={{ background: c }}>
+                  <Grocery i={i} />
+                </div>
                 <div className="text-[15px] font-medium">{n}</div>
                 <div className="flex items-center justify-between">
                   <span className="text-[16px] font-semibold">{p}</span>
@@ -145,4 +147,65 @@ export function MarketRider() {
       </div>
     </Scaled>
   );
+}
+
+/** Small flat drawings of each grocery, so the store tiles never look empty. */
+function Grocery({ i }: { i: number }) {
+  const common = { width: 96, height: 96, viewBox: "0 0 96 96", "aria-hidden": true } as const;
+  switch (i) {
+    case 0: // milk carton
+      return (
+        <svg {...common}>
+          <path d="M30 34 L40 18 H56 L66 34 V84 H30 Z" fill="#ffffff" stroke="#cfd8cf" strokeWidth="2" />
+          <path d="M30 34 H66" stroke="#cfd8cf" strokeWidth="2" />
+          <rect x="34" y="46" width="28" height="22" rx="4" fill="#5aa9e6" />
+          <path d="M38 62 q5 -8 10 0 t10 0" fill="none" stroke="#fff" strokeWidth="2" />
+          <rect x="44" y="12" width="8" height="7" rx="1.5" fill="#1f7a4d" />
+        </svg>
+      );
+    case 1: // bread loaf
+      return (
+        <svg {...common}>
+          <path d="M18 54 q0 -22 30 -22 q30 0 30 22 v20 a6 6 0 0 1 -6 6 H24 a6 6 0 0 1 -6 -6 Z" fill="#c98a4b" />
+          <path d="M22 52 q2 -16 26 -16 q24 0 26 16" fill="none" stroke="#a96a2f" strokeWidth="3" />
+          <path d="M34 44 l6 8 M46 42 l6 8 M58 44 l6 8" stroke="#e8b27a" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+    case 2: // eggs
+      return (
+        <svg {...common}>
+          <rect x="14" y="56" width="68" height="22" rx="6" fill="#d9c7a7" />
+          {[26, 42, 58, 72].map((x) => (
+            <ellipse key={x} cx={x - 2} cy="52" rx="9" ry="12" fill="#f7ecdc" stroke="#e3d2b6" strokeWidth="1.5" />
+          ))}
+        </svg>
+      );
+    case 3: // rice sack
+      return (
+        <svg {...common}>
+          <path d="M28 26 q20 -8 40 0 l6 50 a6 6 0 0 1 -6 6 H28 a6 6 0 0 1 -6 -6 Z" fill="#f2e7c9" stroke="#d8c79b" strokeWidth="2" />
+          <path d="M30 26 q18 8 36 0" fill="none" stroke="#b9a674" strokeWidth="2" />
+          <rect x="32" y="46" width="32" height="18" rx="3" fill="#1f7a4d" />
+          <text x="48" y="59" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fff">5kg</text>
+        </svg>
+      );
+    case 4: // olive oil bottle
+      return (
+        <svg {...common}>
+          <rect x="42" y="10" width="12" height="10" rx="2" fill="#3c5a2a" />
+          <path d="M40 20 H56 V32 q10 6 10 18 V80 a4 4 0 0 1 -4 4 H34 a4 4 0 0 1 -4 -4 V50 q0 -12 10 -18 Z" fill="#9db94a" />
+          <rect x="34" y="52" width="28" height="20" rx="3" fill="#f7f3e3" />
+          <circle cx="48" cy="62" r="5" fill="#5e7d2c" />
+        </svg>
+      );
+    default: // yoghurt pot
+      return (
+        <svg {...common}>
+          <path d="M24 36 H72 L66 80 a4 4 0 0 1 -4 4 H34 a4 4 0 0 1 -4 -4 Z" fill="#ffffff" stroke="#d6dbe3" strokeWidth="2" />
+          <rect x="20" y="28" width="56" height="10" rx="3" fill="#7aa7d9" />
+          <path d="M32 56 H64" stroke="#7aa7d9" strokeWidth="3" />
+          <text x="48" y="70" textAnchor="middle" fontSize="9" fontWeight="700" fill="#4a6fa0">GREEK</text>
+        </svg>
+      );
+  }
 }

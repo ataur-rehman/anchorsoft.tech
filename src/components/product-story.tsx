@@ -35,11 +35,11 @@ export function ProductStory({ story, index }: { story: Story; index: number }) 
   const dim = useTransform(scrollYProgress, [0, 1], wide ? [0, 0.35] : [0, 0]);
 
   return (
-    <div ref={wrap} className="lg:sticky lg:top-[100px] lg:h-[calc(100vh-124px)] lg:max-h-[680px]">
+    <div ref={wrap} className="lg:sticky lg:h-[calc(100vh-150px)] lg:max-h-[660px]" style={{ top: 100 + index * 16 }}>
       <motion.article
         style={{ scale, background: story.color }}
-        initial={{ clipPath: "inset(10% 5% 0% 5% round 32px)", opacity: 0.4 }}
-        whileInView={{ clipPath: "inset(0% 0% 0% 0% round 32px)", opacity: 1 }}
+        initial={{ y: 60 }}
+        whileInView={{ y: 0 }}
         viewport={{ once: true, margin: "-10% 0px" }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         className="relative grid h-full origin-top grid-cols-1 gap-8 rounded-[28px] p-6 pb-24 text-white md:rounded-[36px] md:p-10 md:pb-24 lg:grid-cols-12 lg:pb-10"

@@ -43,7 +43,7 @@
 
 html {
   background: var(--color-paper);
-  scroll-padding-top: 24px;
+  scroll-padding-top: 96px;
   overflow-x: clip;
 }
 
@@ -220,6 +220,8 @@ html.lenis body {
 /* A disc of moving art for colour cards: ridges that slowly turn. */
 .art-disc {
   background:
+    radial-gradient(circle, var(--b) 0 9%, transparent 9.5%),
+    radial-gradient(circle, transparent 0 9%, var(--a) 9.5% 11%, transparent 11.5%),
     repeating-conic-gradient(from 0deg, var(--a) 0deg 2deg, var(--b) 4deg 6deg, var(--a) 8deg),
     var(--b);
   -webkit-mask: radial-gradient(circle, #000 64%, transparent 65%);
@@ -237,3 +239,8 @@ html.lenis body {
 @keyframes disc-turn {
   to { transform: rotate(360deg); }
 }
+
+/* A card that holds a corner notch squares off that corner: the notch covers
+   it, and a rounded corner underneath would leave a faint ghost curve. */
+:where(*):has(> .notch-br) { border-bottom-right-radius: 0 !important; }
+:where(*):has(> .notch-bl) { border-bottom-left-radius: 0 !important; }

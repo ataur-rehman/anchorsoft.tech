@@ -22,6 +22,40 @@ const tints: Record<string, { bg: string; fg: string; name: string }> = {
   marketflow: { bg: "#d7e8c4", fg: "#1a4d2e", name: "#1f7a4d" },
 };
 
+/** Our time now in Karachi, and whether we are at our desks. */
+function LocalTime() {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    const tick = () => setNow(new Date());
+    tick();
+    const id = setInterval(tick, 15000);
+    return () => clearInterval(id);
+  }, []);
+  const parts = now
+    ? new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", hour: "2-digit", minute: "2-digit", hour12: false, weekday: "short" }).formatToParts(now)
+    : [];
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+  const h = Number(get("hour"));
+  const day = get("weekday");
+  const open = now ? h >= 10 && h < 19 && day !== "Sat" && day !== "Sun" : true;
+  return (
+    <SiteLink
+      href="/contact"
+      className="group relative col-span-2 flex min-h-[180px] flex-col justify-between overflow-hidden rounded-[26px] bg-[#13372b] p-5 text-white no-underline md:p-6 lg:col-span-1 lg:min-h-0"
+    >
+      <span className="flex items-center gap-2 font-mono text-xs text-white/70">
+        <span className={`size-2 rounded-full ${open ? "animate-pulse bg-[#4ade80]" : "bg-[#fbbf24]"}`} />
+        {open ? "At our desks now" : "Back at 10:00 Karachi time"}
+      </span>
+      <span className="font-mono text-[52px] leading-none font-medium tracking-[-0.04em] tabular-nums md:text-[60px]">
+        {now ? `${get("hour")}:${get("minute")}` : "\u00a0"}
+      </span>
+      <span className="max-w-[13em] pr-14 text-[15px] text-white/75">Karachi time. We reply within one working day.</span>
+      <NotchArrow />
+    </SiteLink>
+  );
+}
+
 function useTicker(n: number, ms: number) {
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -54,11 +88,11 @@ export function HomeHero() {
               <ArtCanvas palette={palettes.home} seed={2} />
             </motion.div>
           </div>
-          <div className="notch notch-bl w-[min(92%,760px)] pt-6 pr-6 md:pt-9 md:pr-12">
+          <div className="notch notch-bl w-[min(82%,760px)] pt-6 pr-5 md:pt-9 md:pr-12">
             <SplitHeadline
               text="We build AI software that does real work."
               delay={0.2}
-              className="text-[40px] leading-[1.0] font-medium tracking-[-0.045em] text-ink sm:text-[52px] lg:text-[clamp(52px,5vw,84px)]"
+              className="text-[36px] leading-[1.0] font-medium tracking-[-0.045em] text-ink sm:text-[52px] lg:text-[clamp(52px,5vw,84px)]"
             />
             <div className="mt-6 flex items-center gap-4 md:mt-8">
               <SiteLink href="#work" aria-label="See the work" className="group grid size-12 shrink-0 place-items-center rounded-full border border-ink text-ink no-underline transition-colors hover:bg-ink hover:text-white md:size-14">
@@ -129,16 +163,7 @@ export function HomeHero() {
             <NotchArrow />
           </SiteLink>
 
-          <SiteLink
-            href="/contact"
-            className="group relative col-span-2 flex min-h-[180px] flex-col justify-between overflow-hidden rounded-[26px] bg-[#13372b] p-5 text-white no-underline md:p-6 lg:col-span-1 lg:min-h-0"
-          >
-            <span className="text-[22px] leading-tight font-semibold tracking-[-0.02em] md:text-[26px]">
-              Have something to build?
-            </span>
-            <span className="max-w-[12em] text-[15px] text-white/75">Book a 30-minute call. We reply in one working day.</span>
-            <NotchArrow />
-          </SiteLink>
+          <LocalTime />
         </div>
       </div>
     </section>

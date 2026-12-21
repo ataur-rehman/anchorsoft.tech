@@ -37,7 +37,7 @@ export function SiteNav() {
 
       <nav
         aria-label="Main"
-        className="pointer-events-auto absolute top-[calc(var(--gut)+8px)] left-[216px] hidden h-[52px] items-center gap-1 rounded-full bg-white/60 px-2 text-[15px] text-ink shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] ring-1 ring-black/5 backdrop-blur-xl md:flex"
+        className="pointer-events-auto absolute top-[calc(var(--gut)+8px)] left-[212px] hidden h-[52px] items-center gap-1 rounded-full bg-white/[0.88] px-2 text-[15px] text-ink shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] ring-1 ring-black/5 backdrop-blur-2xl backdrop-saturate-150 md:flex"
       >
         {nav.map((item) => (
           <SiteLink
@@ -45,7 +45,7 @@ export function SiteNav() {
             href={item.href}
             className={cn(
               "rounded-full px-4 py-2 no-underline transition-colors duration-150",
-              isOn(item.href) ? "bg-ink text-white" : "hover:bg-white/80",
+              isOn(item.href) ? "bg-ink text-white" : "hover:bg-black/5",
             )}
           >
             {item.label}
@@ -65,7 +65,7 @@ export function SiteNav() {
         </button>
         <SiteLink
           href="/contact"
-          className="group hidden h-[52px] items-center gap-3 rounded-full bg-white/60 pr-1.5 pl-5 text-[15px] font-medium text-ink no-underline ring-1 ring-black/5 backdrop-blur-xl md:flex"
+          className="group hidden h-[52px] items-center gap-3 rounded-full bg-white/[0.88] pr-1.5 pl-5 text-[15px] font-medium text-ink no-underline shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] ring-1 ring-black/5 backdrop-blur-2xl md:flex"
         >
           Book a call
           <span className="grid size-10 place-items-center rounded-full bg-ink text-white transition-transform duration-300 group-hover:rotate-45">
@@ -76,7 +76,21 @@ export function SiteNav() {
 
       <AnimatePresence>
         {open && (
+          <motion.button
+            key="backdrop"
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setOpen(false)}
+            className="pointer-events-auto fixed inset-0 -z-10 bg-black/40 backdrop-blur-[2px] md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          />
+        )}
+        {open && (
           <motion.nav
+            key="menu"
             id="mobile-menu"
             aria-label="Main"
             initial={{ opacity: 0, y: -12, scale: 0.98 }}
