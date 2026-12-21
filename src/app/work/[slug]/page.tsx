@@ -85,7 +85,7 @@ export default async function CaseStudy({ params }: Props) {
         <Reveal className="mx-auto max-w-[1240px]">
           <ScreenGallery screens={gallery.screens} accent={p.accent === "#0b1220" ? "#10b981" : p.accent} url={gallery.url} />
           <p className="m-0 mt-3 text-sm text-graphite">
-            {p.slug === "relay" ? "Screens from the Relay product design. Sample data." : p.status === "designed" ? "Screens from the LedgerLens design, in its midnight and emerald theme. Sample data." : "Product screens with sample data."}
+            {p.slug === "relay" ? "Screens from the Relay product design. Sample data." : p.status === "designed" ? "Screens from the LedgerLens design, in its midnight and emerald theme. Synthetic data." : "Product screens with sample data."}
           </p>
         </Reveal>
       </section>

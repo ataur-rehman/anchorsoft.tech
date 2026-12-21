@@ -1,4 +1,4 @@
-import { LedgerAsk, LedgerDocuments, LedgerReview, MarketOps, MarketRider, MarketStore } from "@/components/product-screens";
+import { MarketOps, MarketRider, MarketStore } from "@/components/product-screens";
 import type { Screen } from "@/components/screen-gallery";
 import type { ProductSlug } from "./products";
 
@@ -18,11 +18,16 @@ export const productScreens: Record<ProductSlug, { url: string; screens: Screen[
     ],
   },
   ledgerlens: {
-    url: "ledgerlens.app/review",
+    url: "ledgerlens.app/review-queue",
     screens: [
-      { label: "Review and approve", node: <LedgerReview /> },
-      { label: "Ask with citations", node: <LedgerAsk /> },
-      { label: "Documents", node: <LedgerDocuments /> },
+      { label: "Landing page", src: "/work/ledgerlens/landing.webp" },
+      { label: "Overview", src: "/work/ledgerlens/overview.webp" },
+      { label: "Review queue", src: "/work/ledgerlens/review-queue.webp" },
+      { label: "Evidence review", src: "/work/ledgerlens/evidence-mismatch.webp" },
+      { label: "Corrected and ready", src: "/work/ledgerlens/evidence-corrected.webp" },
+      { label: "AI assistant", src: "/work/ledgerlens/ai-assistant.webp" },
+      { label: "Search", src: "/work/ledgerlens/search.webp" },
+      { label: "Audit history", src: "/work/ledgerlens/audit.webp" },
     ],
   },
   marketflow: {
