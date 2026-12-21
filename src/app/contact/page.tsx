@@ -4,7 +4,7 @@ import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SplitHeadline } from "@/components/split-headline";
-import { site } from "@/lib/site";
+import { overlapNote } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -45,11 +45,7 @@ export default function ContactPage() {
                 </li>
               ))}
             </ol>
-            <div className="flex flex-col gap-2 border-t border-edge pt-5 text-[15px] text-mist">
-              <span className="font-mono text-base text-white">{site.contact.email}</span>
-              <span>{site.contact.phone}</span>
-              <span>Pakistan · PKT, UTC+5 · {site.contact.hours}</span>
-            </div>
+            <span className="border-t border-edge pt-5 font-mono text-sm text-mist">Pakistan · UTC+5 · {overlapNote}</span>
           </Reveal>
 
           <Reveal delay={0.08} className="md:col-span-6 md:col-start-7">

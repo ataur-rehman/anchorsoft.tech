@@ -10,10 +10,10 @@ export function SiteFooter() {
         </span>
         <span>Demos use synthetic data only.</span>
         <span className="flex gap-5">
+          <SiteLink href="/work" className="no-underline hover:text-ink">Work</SiteLink>
           <SiteLink href="/services" className="no-underline hover:text-ink">Services</SiteLink>
           <SiteLink href="/about" className="no-underline hover:text-ink">About</SiteLink>
-          <a href={site.social.github} className="no-underline hover:text-ink">GitHub</a>
-          <a href={site.social.linkedin} className="no-underline hover:text-ink">LinkedIn</a>
+          <SiteLink href="/contact" className="no-underline hover:text-ink">Contact</SiteLink>
         </span>
       </div>
     </footer>

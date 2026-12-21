@@ -9,16 +9,11 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SiteLink } from "@/components/site-link";
 import { SplitHeadline } from "@/components/split-headline";
-import { TimezoneBar } from "@/components/timezone-bar";
+import { WorldClocks } from "@/components/world-clocks";
 import { WorkShowcase } from "@/components/work-showcase";
 
 const stack = ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "LLM agents", "OCR", "React Native", "Stripe", "Playwright tests"];
 
-const notes = [
-  { product: "LedgerLens", title: "Every answer cites its page" },
-  { product: "MarketFlow", title: "No overselling when orders race" },
-  { product: "Relay", title: "Safe retries when email fails" },
-];
 
 export default function Home() {
   return (
@@ -36,7 +31,7 @@ export default function Home() {
             />
             <Reveal delay={0.6} className="flex flex-col gap-7">
               <p className="m-0 max-w-[26em] text-lg leading-[1.5] text-mist">
-                AI, CRM, document and commerce products. Every project is a working demo.
+                Every project is a working demo.
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <Magnetic>
@@ -79,26 +74,9 @@ export default function Home() {
         <div className="mx-auto max-w-[1240px]">
           <SplitHeadline as="h2" text="Shipped weekly. Across time zones." className="mb-14 max-w-[17em] text-[34px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[56px]" />
           <ProcessLine />
-          <Reveal className="mt-16">
-            <TimezoneBar />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Engineering notes */}
-      <section id="notes" className="px-5 pb-20 md:px-8 md:pb-28">
-        <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
-          {notes.map((n, i) => (
-            <Reveal key={n.title} delay={i * 0.06}>
-              <div className="group flex h-full flex-col gap-6 rounded-3xl border border-line bg-white p-6 transition-colors duration-300 hover:border-ink">
-                <span className="font-mono text-[13px] text-graphite">
-                  Note · {n.product}
-                </span>
-                <b className="text-2xl leading-tight font-semibold tracking-[-0.02em]">{n.title}</b>
-                <span className="mt-auto h-0.5 w-8 bg-coral transition-[width] duration-300 group-hover:w-full" />
-              </div>
-            </Reveal>
-          ))}
+          <div className="mt-20">
+            <WorldClocks />
+          </div>
         </div>
       </section>
 

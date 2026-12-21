@@ -77,8 +77,14 @@ export function ContactForm() {
           >
             <CircleCheck size={20} className="mt-px flex-none text-market" aria-hidden="true" />
             <span>
-              Thanks. This form is not connected yet, so nothing was sent. Until it is, please email{" "}
-              <b className="font-mono font-medium">{site.contact.email}</b>.
+              {site.contact.email ? (
+                <>
+                  Thanks. This form is not connected yet, so nothing was sent. Please email{" "}
+                  <b className="font-mono font-medium">{site.contact.email}</b>.
+                </>
+              ) : (
+                "Thanks. This form goes live with our launch, so nothing was sent yet."
+              )}
             </span>
           </motion.p>
         )}

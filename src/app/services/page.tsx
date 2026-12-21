@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CtaBand } from "@/components/cta-band";
 import { Faq } from "@/components/faq";
-import { GoArrow } from "@/components/go-arrow";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
@@ -16,36 +15,16 @@ export const metadata: Metadata = {
 };
 
 const services = [
-  {
-    title: "AI agents and automation",
-    body: "Lead qualification, follow-ups, inbox triage and workflow automation, with a person approving anything that leaves the building.",
-    proof: { name: "Relay", href: "/work/relay", color: "#4f46e5" },
-    items: ["LLM agents with structured output and reasons", "Email, calendar and CRM integrations", "n8n or custom workflows", "Run history, retries and human handoff"],
-  },
-  {
-    title: "Document AI and search",
-    body: "Turn PDFs, scans and photos into clean records, and let your team ask questions with answers that cite the page.",
-    proof: { name: "LedgerLens", href: "/work/ledgerlens", color: "#0b6e66" },
-    items: ["OCR and field extraction", "Review queues for low-confidence fields", "RAG search with citations", "Tenant isolation and audit logs"],
-  },
-  {
-    title: "CRMs, dashboards and internal tools",
-    body: "The tools your team lives in all day: pipelines, admin panels and dashboards that are fast and hard to misuse.",
-    proof: { name: "Relay", href: "/work/relay", color: "#4f46e5" },
-    items: ["Role-based access", "Meaningful charts and filters", "Keyboard-friendly interfaces", "Empty, loading and error states done properly"],
-  },
-  {
-    title: "Commerce and mobile apps",
-    body: "Storefronts, admin systems and companion mobile apps that stay in sync and never sell what you do not have.",
-    proof: { name: "MarketFlow", href: "/work/marketflow", color: "#1f7a4d" },
-    items: ["Next.js storefronts and checkout", "React Native or Flutter apps", "Live order tracking", "Stock rules and payment integration"],
-  },
+  { title: "AI agents and automation", tags: ["LLM agents", "workflows"], proof: { name: "Relay", href: "/work/relay", color: "#4f46e5" } },
+  { title: "Document AI and search", tags: ["OCR", "cited answers"], proof: { name: "LedgerLens", href: "/work/ledgerlens", color: "#0b6e66" } },
+  { title: "CRMs and internal tools", tags: ["dashboards", "roles"], proof: { name: "Relay", href: "/work/relay", color: "#4f46e5" } },
+  { title: "Commerce and mobile apps", tags: ["storefronts", "live tracking"], proof: { name: "MarketFlow", href: "/work/marketflow", color: "#1f7a4d" } },
 ];
 
 const plans = [
-  { name: "Prototype sprint", time: "2 weeks", body: "A clickable, working prototype of your riskiest feature, with a written build plan." },
-  { name: "Fixed-scope build", time: "6 to 12 weeks", body: "One complete business journey shipped to production, with acceptance tests agreed up front.", featured: true },
-  { name: "Product team", time: "Monthly", body: "A dedicated senior team for ongoing features, with weekly demos and a shared roadmap." },
+  { name: "Prototype sprint", time: "2 weeks", body: "Your riskiest feature, working, plus a build plan." },
+  { name: "Fixed-scope build", time: "6 to 12 weeks", body: "One complete journey shipped, with agreed tests.", featured: true },
+  { name: "Product team", time: "Monthly", body: "A senior team on your roadmap, demo every week." },
 ];
 
 const faqs: [string, string][] = [
@@ -66,34 +45,31 @@ export default function ServicesPage() {
       />
 
       <section className="px-5 pt-20 pb-12 md:px-8 md:pt-24">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-4">
+        <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-4 md:grid-cols-2">
           {services.map((s, i) => (
-            <Reveal key={s.title}>
-              <article
-                className="cut group grid grid-cols-1 gap-6 bg-white p-6 transition-colors duration-300 md:grid-cols-12 md:p-10"
-                style={{ "--s": "#f7f7f4" } as React.CSSProperties}
+            <Reveal key={s.title} delay={(i % 2) * 0.06}>
+              <SiteLink
+                href={s.proof.href}
+                className="group relative flex h-full min-h-[260px] flex-col justify-between gap-10 overflow-hidden rounded-3xl bg-white p-7 no-underline ring-1 ring-line transition-shadow duration-300 hover:ring-ink md:p-9"
               >
-                <div className="tab">
-                  <SiteLink className="go bg-ink text-white" href={s.proof.href} aria-label={`See ${s.proof.name}`}>
-                    <GoArrow />
-                  </SiteLink>
+                <span
+                  className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
+                  style={{ background: s.proof.color }}
+                  aria-hidden="true"
+                />
+                <div className="flex items-start justify-between gap-6">
+                  <span className="font-mono text-sm text-graphite">0{i + 1}</span>
+                  <span className="grid size-12 place-items-center rounded-full bg-ink text-white transition-transform duration-300 group-hover:-rotate-45">
+                    <ArrowRight size={20} aria-hidden="true" />
+                  </span>
                 </div>
-                <div className="flex flex-col gap-3 pr-14 md:col-span-5 md:pr-0">
-                  <span className="font-mono text-[13px] text-graphite">0{i + 1}</span>
-                  <h3 className="m-0 text-[28px] leading-[1.1] font-medium tracking-[-0.02em] md:text-[32px]">{s.title}</h3>
-                  <SiteLink href={s.proof.href} className="mt-2 self-start text-[15px] font-medium" style={{ color: s.proof.color }}>
-                    Proven in {s.proof.name}
-                  </SiteLink>
+                <div className="flex flex-col gap-3">
+                  <h3 className="m-0 text-[30px] leading-[1.05] font-medium tracking-[-0.025em] md:text-[38px]">{s.title}</h3>
+                  <span className="font-mono text-sm text-graphite">
+                    {s.tags.join(" · ")} · <span style={{ color: s.proof.color }}>see {s.proof.name}</span>
+                  </span>
                 </div>
-                <ul className="m-0 flex list-none flex-wrap content-start gap-2 p-0 md:col-span-7 md:pr-14">
-                  {s.items.map((it) => (
-                    <li key={it} className="flex items-center gap-2 rounded-full bg-sand px-3.5 py-2 text-[15px]">
-                      <Check size={16} strokeWidth={2.4} aria-hidden="true" style={{ color: s.proof.color }} className="flex-none" />
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-              </article>
+              </SiteLink>
             </Reveal>
           ))}
         </div>
@@ -121,7 +97,6 @@ export default function ServicesPage() {
                   </div>
                   <span className={cn("font-mono text-sm", pl.featured ? "text-coral-soft" : "text-rust")}>{pl.time}</span>
                   <p className={cn("m-0 text-base leading-[1.55]", pl.featured ? "text-mist" : "text-graphite")}>{pl.body}</p>
-                  <span className="mt-auto pt-4 text-xl font-medium">From [YOUR PRICE]</span>
                 </div>
               </Reveal>
             ))}

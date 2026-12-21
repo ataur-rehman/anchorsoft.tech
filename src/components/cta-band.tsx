@@ -1,4 +1,4 @@
-import { overlapNote, site } from "@/lib/site";
+import { overlapNote } from "@/lib/site";
 import { Reveal } from "./reveal";
 import { SiteLink } from "./site-link";
 
@@ -26,10 +26,9 @@ export function CtaBand({
           <h2 className="m-0 text-[40px] leading-none font-medium tracking-[-0.035em] md:col-span-7 md:text-[60px]">
             {title}
           </h2>
-          <div className="flex flex-col gap-3.5 text-base text-mist md:col-span-5">
-            <span>We reply within one working day.</span>
-            <span className="font-mono text-white">{site.contact.email}</span>
-            <span>{overlapNote}</span>
+          <div className="flex flex-col gap-2 text-base text-mist md:col-span-5">
+            <span className="text-white">Reply within one working day.</span>
+            <span className="font-mono text-sm">{overlapNote}</span>
           </div>
         </div>
       </Reveal>

@@ -42,7 +42,7 @@ export default async function CaseStudy({ params }: Props) {
         <SiteHeader />
         <div className="mx-auto max-w-[1240px]">
           <div className="mt-10 flex gap-2 text-sm text-muted">
-            <SiteLink href="/#work" className="no-underline hover:text-white">Work</SiteLink>
+            <SiteLink href="/work" className="no-underline hover:text-white">Work</SiteLink>
             <span aria-hidden="true">/</span>
             <span className="text-white">{p.category}</span>
           </div>
@@ -99,10 +99,6 @@ export default async function CaseStudy({ params }: Props) {
             text={p.problem}
             className="text-[28px] leading-[1.2] font-medium tracking-[-0.025em] md:col-span-9 md:text-[44px]"
           />
-          <span className="mt-12 font-mono text-sm text-graphite md:col-span-3">what we built</span>
-          <Reveal className="md:col-span-9 md:mt-12">
-            <p className="m-0 max-w-[36em] text-lg leading-[1.6] text-body">{p.built}</p>
-          </Reveal>
         </div>
       </section>
 
@@ -132,6 +128,7 @@ export default async function CaseStudy({ params }: Props) {
         <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <SplitHeadline as="h2" text="Done means tested." className="text-[34px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[56px]" />
+            <p className="m-0 mt-4 font-mono text-sm text-graphite">Checks the demo must pass before launch.</p>
           </div>
           <ul className="m-0 list-none p-0 md:col-span-7">
             {p.tests.map((t, i) => (
@@ -144,7 +141,6 @@ export default async function CaseStudy({ params }: Props) {
                     <Check size={18} strokeWidth={2.2} aria-hidden="true" />
                   </span>
                   <span className="flex-1">{t}</span>
-                  <span className="rounded-full bg-pending-soft px-2.5 py-1 font-mono text-[13px] text-pending">pending</span>
                 </Reveal>
               </li>
             ))}

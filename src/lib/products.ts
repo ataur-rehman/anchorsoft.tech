@@ -37,7 +37,7 @@ export const products: Product[] = [
     accentSoft: "#e8e7fc",
     accentText: "#4f46e5",
     problem:
-      "Leads arrive by form, chat and email, and sit for hours. Teams cannot tell which are worth a call, follow-ups slip, and meetings take five emails to book.",
+      "Leads sit for hours, nobody knows which are worth a call, and booking takes five emails.",
     built:
       "Relay pulls every inquiry into one pipeline. An AI agent scores each lead with structured output and a plain reason, drafts the follow-up for a person to approve, and books the meeting into a test calendar. Every automated step is logged and can be retried.",
     story: [
@@ -87,7 +87,7 @@ export const products: Product[] = [
     accentSoft: "#e3eef0",
     accentText: "#1b2a4a",
     problem:
-      "Invoices and receipts arrive as PDFs and photos. Staff retype fields, mistakes slip into the books, and nobody can quickly answer \u201cwhere did this number come from?\u201d",
+      "Staff retype invoices by hand, and nobody can say where a number came from.",
     built:
       "LedgerLens runs OCR and structured extraction, then sends low-confidence fields to a review queue beside the original page. Approved records feed search and a cited assistant, and every change lands in an audit log with role-based access.",
     story: [
@@ -137,7 +137,7 @@ export const products: Product[] = [
     accentSoft: "#e4efe8",
     accentText: "#1f7a4d",
     problem:
-      "Stores sell items they no longer have, dispatch runs on phone calls, and customers have no idea where their order is.",
+      "Stores oversell, dispatch runs on phone calls, and customers can\u2019t see their order.",
     built:
       "MarketFlow joins three apps on one backend: a responsive storefront, an admin for catalog, stock and dispatch, and a rider app. Stock is reserved at checkout, status changes follow strict rules, and every screen updates live.",
     story: [

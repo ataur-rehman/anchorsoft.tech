@@ -95,31 +95,6 @@ export function ArchScene() {
         </motion.g>
       </svg>
 
-      {/* orbiting labels: what we build */}
-      {!reduce && (
-        <motion.div
-          className="absolute inset-[-6%] hidden lg:block"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, rotate: 360 }}
-          transition={{ opacity: { delay: 2, duration: 0.6 }, rotate: { duration: 60, repeat: Infinity, ease: "linear" } }}
-        >
-          {["AI agents", "Document AI", "CRMs", "Commerce"].map((t, i) => (
-            <span
-              key={t}
-              className="absolute top-1/2 left-1/2 font-mono text-[12px] tracking-wide text-muted"
-              style={{ transform: `rotate(${i * 90 + 20}deg) translateY(-215px) rotate(${-(i * 90 + 20)}deg) translate(-50%,-50%)` }}
-            >
-              <motion.span
-                className="block whitespace-nowrap rounded-full border border-edge bg-night px-2.5 py-1"
-                animate={{ rotate: -360 }}
-                transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-              >
-                {t}
-              </motion.span>
-            </span>
-          ))}
-        </motion.div>
-      )}
     </div>
   );
 }
